@@ -1,0 +1,2 @@
+import { defineConfig,devices } from '@playwright/test';
+export default defineConfig({testDir:'./tests/e2e',fullyParallel:false,workers:1,timeout:60000,use:{baseURL:'http://127.0.0.1:3103',trace:'retain-on-failure'},projects:[{name:'chromium',use:{...devices['Desktop Chrome']}}],webServer:{command:'pnpm db:migrate && pnpm db:seed && pnpm dev --port 3103',url:'http://127.0.0.1:3103',timeout:120000,reuseExistingServer:false,env:{TURSO_DATABASE_URL:'file:.local/e2e.db'}}});
