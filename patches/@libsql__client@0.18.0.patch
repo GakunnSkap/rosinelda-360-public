@@ -1,0 +1,26 @@
+diff --git a/lib-cjs/sqlite3.js b/lib-cjs/sqlite3.js
+index 21a13a83b6f8f8d5057fb9ea7edd97cc8881f955..5be895699af94d4f8c7a320a847060c863b1202e 100644
+--- a/lib-cjs/sqlite3.js
++++ b/lib-cjs/sqlite3.js
+@@ -348,7 +348,7 @@ class Sqlite3Client {
+         const db = await this.#pool.acquire(true);
+         try {
+             this.#checkUsable(db);
+-            executeStmt(db, (0, util_1.transactionModeToBegin)(mode), this.#intMode);
++            executeMultiple(db, (0, util_1.transactionModeToBegin)(mode));
+         }
+         catch (e) {
+             this.#pool.release(db);
+diff --git a/lib-esm/sqlite3.js b/lib-esm/sqlite3.js
+index bfeed75499001ad72e43d4919465108d946bb165..fe3beb5fa45b487272937f1a6e17f9aba5358002 100644
+--- a/lib-esm/sqlite3.js
++++ b/lib-esm/sqlite3.js
+@@ -325,7 +325,7 @@ export class Sqlite3Client {
+         const db = await this.#pool.acquire(true);
+         try {
+             this.#checkUsable(db);
+-            executeStmt(db, transactionModeToBegin(mode), this.#intMode);
++            executeMultiple(db, transactionModeToBegin(mode));
+         }
+         catch (e) {
+             this.#pool.release(db);

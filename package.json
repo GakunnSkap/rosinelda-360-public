@@ -16,7 +16,7 @@
     "db:seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
-    "@libsql/client": "0.15.15",
+    "@libsql/client": "0.18.0",
     "drizzle-orm": "latest",
     "lucide-react": "latest",
     "next": "latest",
