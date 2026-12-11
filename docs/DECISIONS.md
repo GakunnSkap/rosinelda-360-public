@@ -1,3 +1,26 @@
+# Decisiones vigentes — Tarea 003
+Fuente: supervisor externo, comunicación Tarea 003 (2026-12-11); bases verificadas por él, PDF no disponible localmente.
+
+- D005 APROBADA por supervisor: iniciar desarrollo e instalación en el proyecto existente; monolito modular Next.js App Router, TypeScript estricto, pnpm, Tailwind, UI propia accesible, Lucide, Drizzle/libSQL, Zod, Vitest y Playwright. Sin despliegue, recursos remotos ni publicación en esta fase.
+- D006 APROBADA: ocho módulos obligatorios y requisitos específicos registrados en REQUIREMENTS.md; Turso/Vercel/Blob obligatorios en producción. Auditoría local de Tarea 001 no se repite.
+- D007 APROBADA: dinero en centavos, stock en unidades base enteras, IVA configurable inicial 15%, ventas atómicas, restauración única, seed explícitamente demo.
+- D008 IMPLEMENTACIÓN: esquema normalizado de 19 tablas; añadir promotion_products y login_attempts para relaciones y limitación persistente de acceso. Snapshots en ventas/ítems/movimientos. DELETE de producto es desactivación lógica para conservar históricos. No se cambió arquitectura aprobada.
+- D009 IMPLEMENTACIÓN: cookies opacas HttpOnly, SameSite=Lax, Secure en producción; hashes SHA-256 de sesiones y scrypt para contraseñas; expiración 8h. Autorización servidor en acceso y servicios transaccionales. Contador de fallos por username hasheado (5 errores → bloqueo 15 min).
+- D010 IMPLEMENTACIÓN: IVA aplicado sobre subtotal menos descuento, redondeo al centavo half-up; fechas de negocio en America/Guayaquil. El supervisor no fijó otra política. Ambos roles pueden usar descuentos válidos en POS; ningún descuento automático de promoción todavía.
+- D011 IMPLEMENTACIÓN: paleta provisional centralizada; blanco, azul para acciones, fucsia para marca, amarillo para aviso demo, celeste ilustrativo. Georgia del sistema para títulos y sans del sistema para controles. Menú agrupado por categorías y POS con carrito lateral; base revisada en móvil/desktop. No corresponde a diseño definitivo ni Pack.
+- D012 COMPATIBILIDAD: TypeScript 6.0.3 y ESLint 9.39.5 por rango de compatibilidad de plugins. Lockfile estable, sin peer conflicts. Aviso de soporte de ESLint 9 documentado; revisar con futuras versiones compatibles. Webpack para dev/build porque Turbopack falló en el entorno de ejecución.
+- D013 CORRECCIÓN: fallo reproducible de BEGIN local bajo contención en @libsql/client, confirmado por pruebas y descrito en incidencia oficial #352. Parche mínimo ESM/CJS, versionado y aplicado por pnpm, usa exec para BEGIN; retry acotado solo de adquisición. Versiones anteriores probadas mostraron el mismo fallo: versión final estable actual 0.18.0, sin downgrade ni override nativo. Ver DATABASE.md. No afecta driver Turso remoto ni sustituye transacciones por mutex en memoria.
+- D014 ALCANCE: UI inicial para navegación, POS y tareas administrativas básicas. Edición avanzada de variantes/insumos/recetas, usuarios y promociones seguirá la dirección del supervisor; API de recetas, configuración IVA y movimientos ya disponible. No implementar diferenciadores ni pulido final en esta fase.
+
+## Pendientes actuales del supervisor
+- PDF/versionado de bases y contenido exacto del Vibe Pack (SVG, tres colores e interacción); ya no bloquean fundamentos autorizados.
+- Derechos web de recursos y tipografías; por ahora no usados.
+- Validación posterior del diseño, políticas comerciales y datos reales. No autorizar precios/recetas seed como información real.
+- Autorizar y preparar acceso a Turso/Vercel/Blob antes de fase remota; no se volvieron a auditar sesiones ni crear recursos.
+- Cinco diferenciadores originales siguen pendientes de aprobación técnica y sin implementar.
+
+---
+## Registro histórico de Tarea 001 (las restricciones temporales quedan superadas)
 # Decisiones y propuestas
 ## Decisiones operativas ejecutadas
 - D001: usar ruta propuesta; inicialmente inexistente. Se obtuvo permiso de escritura fuera del workspace. Preparación en /tmp y copia sin sobrescribir archivos existentes.
