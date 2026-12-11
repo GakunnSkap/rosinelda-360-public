@@ -4,6 +4,9 @@
 - Separar requisitos oficiales, instrucciones del director y propuestas. No inventar requisitos, precios, stock ni datos comerciales. Citar archivo, página/sección y evidencia.
 - No modificar originales. Mantener recursos, documentos oficiales, tipografías y derivados en .audit/ o fuera del repositorio hasta verificar autorización de publicación.
 - No exponer secretos, tokens, datos personales o salidas de autenticación. Nunca versionar .env ni credenciales.
-- Tarea 001: solo auditoría y documentación; sin aplicación, interfaces definitivas, instalaciones, bases remotas, repositorios públicos ni despliegues.
+- Tarea 003 autoriza desarrollo e instalación con el stack aprobado. No crear recursos remotos, desplegar ni publicar el repositorio todavía. Diseño solo provisional; Vibe Pack exacto pendiente.
+- Monolito modular Next.js/TypeScript estricto/pnpm/Tailwind/Lucide/Drizzle/libSQL/Zod/Vitest/Playwright. Turso obligatorio en producción, Vercel y Blob para fase remota autorizada.
+- Dinero y cantidades base en enteros. Precios, impuestos y permisos se validan en servidor. Cobro aprobado y anulación deben preservar atomicidad, snapshots e idempotencia. Probar concurrencia y rollback.
+- Seed únicamente demostrativo e idempotente, contraseñas hasheadas, sesiones HttpOnly. Sin datos personales, tarjetas reales ni APIs externas de datos.
 - Priorizar terminal, scripts deterministas, metadatos, hashes y hojas de contacto; evitar lecturas extensas repetidas y agentes innecesarios.
 - No sobrescribir trabajo existente. Verificar cambios con comprobaciones proporcionadas al alcance; registrar límites, decisiones y avances en docs/.

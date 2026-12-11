@@ -1,3 +1,29 @@
+# Requisitos vigentes — Tarea 003
+Procedencia: bases oficiales verificadas por supervisor externo, comunicadas en Tarea 003 el 2026-12-11. El PDF original aún no está disponible localmente; no se atribuyen páginas no verificadas. La auditoría de Tarea 001 se conserva debajo como registro histórico.
+
+## Obligatorios verificados por supervisor
+- Catálogo CRUD: sabores, conos, copas, toppings, bebidas; precio, categoría, imagen, estado activo/inactivo.
+- POS: cantidades, descuento, subtotal, IVA y total. Dinero en centavos enteros; IVA configurable, 15% inicial.
+- Pagos simulados: efectivo con vuelto, tarjeta aprobada/rechazada, transferencia con referencia; persistir intentos, incluidos rechazados.
+- Facturas internas secuenciales: cliente/consumidor final, detalle, impuestos, pago, impresión y anulación motivada.
+- Inventario: insumos, recetas, stock mínimo, ingresos/salidas/movimientos, impedir ventas sin stock. Venta atómica; anulación restaura stock exactamente una vez.
+- Dashboard: ventas del día, productos más vendidos, stock bajo, totales por forma de pago.
+- Roles administrador/cajero: cajero vende y consulta; no modifica catálogo, precios ni inventario.
+- Sitio público: presentación, catálogo, promociones y contacto sincronizados.
+- Turso obligatorio; backend/frontend en Vercel; imágenes en Vercel Blob. Sin APIs externas de datos ni pagos reales.
+- Seed demostrativo permitido, sin información personal real.
+- Entrega: GitHub público, commits progresivos, README con stack, IA, ERD, pruebas y credenciales demo. La publicación no está autorizada en esta fase.
+- Vibe Pack obligatorio: SVG, tres colores e interacción. Contenido exacto pendiente.
+- Rúbrica: funcionalidad/BD 35, UI/UX 35, pitch 20, repositorio 10.
+
+## Alcance autorizado de Tarea 003
+Fundamentos: esquema/migraciones, seed, autenticación, permisos servidor, APIs propias, transacciones e invariantes y navegación/base visual. Sin pulido visual definitivo, implementación de diferenciadores, recursos remotos ni publicación. Stack y arquitectura aprobados en PROJECT_CONTEXT.md. El detalle de alcance implementado y limitaciones se registra en SUPERVISOR_REPORT_003.md.
+
+## Pendiente de evidencia primaria
+PDF oficial, versión/fecha, entregables/calendario/descalificaciones no incluidos en comunicación y contenido exacto del Vibe Pack. No inferir requisitos adicionales.
+
+---
+## Registro histórico de Tarea 001 (superado por la comunicación anterior)
 # Auditoría de requisitos
 Fecha: 2026-12-11. Estado: NO se localizaron bases, reglamento ni documento del reto. No hay requisitos de concurso confirmados.
 

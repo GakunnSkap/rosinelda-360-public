@@ -1,9 +1,14 @@
-# Rúbrica y Vibe Pack
-## Rúbrica exacta
-No disponible en recursos examinados. Criterios, porcentajes, fórmula, desempates y penalizaciones: desconocidos. No se asignan pesos provisionales ni se presenta la lista de ocho módulos como rúbrica.
+# Rúbrica y Vibe Pack — actualización Tarea 003
+Fuente: bases oficiales verificadas por supervisor externo, comunicación Tarea 003 (2026-12-11). PDF original aún no disponible localmente; sin citas de página inventadas.
 
-## Vibe Pack exacto
-No localizado. Nombre, versión, contenido, interacción y colores obligatorios del concurso: desconocidos. La paleta del branding sí está documentada en BRAND_GUIDELINES.md; no demuestra exigencias del Vibe Pack.
+| Criterio | Peso |
+|---|---:|
+| Funcionalidad / BD | 35% |
+| UI / UX | 35% |
+| Pitch | 20% |
+| Repositorio | 10% |
+| Total | 100% |
 
-## Fuente y recuperación pendiente
-Ver REQUIREMENTS.md, sección Fuentes y alcance, y `.audit/search.json`. El supervisor debe proporcionar los documentos o enlaces oficiales; registrar páginas, versión/fecha y hashes al recibirlos. No se puede declarar cumplimiento de concurso con evidencia actual.
+Vibe Pack obligatorio: SVG, tres colores e interacción. SVG, valores de color e interacción exactos todavía pendientes. La paleta del manual es provisional y no acredita cumplimiento del Pack. Subcriterios, desempates y penalizaciones no comunicados.
+
+La conclusión de Tarea 001 (documentos no encontrados localmente) permanece válida respecto a disponibilidad de archivos, pero ya no bloquea el inicio de desarrollo autorizado por el supervisor.
