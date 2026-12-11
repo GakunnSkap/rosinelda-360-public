@@ -1,0 +1,23 @@
+# Recursos de auditoría y derivados privados
+.audit/
+assets-originals/
+*.otf
+*.ttf
+*.woff
+*.woff2
+# Secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+auth*.json
+# Entorno local
+node_modules/
+.vercel/
+.turso/
+.venv/
+__pycache__/
+.DS_Store
+._*
