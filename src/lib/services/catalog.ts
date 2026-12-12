@@ -5,7 +5,9 @@ import { productSchema,intakeSchema,adjustmentSchema,recipeSchema,taxSchema,prom
 import { AppError,assertActor,audit,localDay,now,uid,type Actor } from './common';
 export async function catalog(db:Database,includeInactive=false) {
  const entries=await db.orm.select({id:productVariants.id,productId:products.id,name:products.name,categoryId:categories.id,category:categories.name,variant:productVariants.name,priceCents:productVariants.priceCents,imageUrl:products.imageUrl,active:products.active,variantActive:productVariants.active}).from(productVariants).innerJoin(products,eq(products.id,productVariants.productId)).innerJoin(categories,eq(categories.id,products.categoryId));
- return entries.filter(p=>includeInactive || (p.active && p.variantActive));
+ const allRecipes=(await query(db.client,'SELECT variant_id,ingredient_id,units FROM recipes')).rows;
+ const stocks=(await query(db.client,'SELECT ingredient_id,SUM(remaining_units) units FROM inventory_batches WHERE expires_on>=? GROUP BY ingredient_id',[localDay()])).rows;
+ return entries.filter(p=>includeInactive || (p.active&&p.variantActive)).map(p=>{const rs=allRecipes.filter(r=>r.variant_id===p.id);return {...p,recipeReady:rs.length>0,available:rs.length>0&&rs.every(r=>Number(stocks.find(s=>s.ingredient_id===r.ingredient_id)?.units||0)>=Number(r.units))};});
 }
 export async function saveProduct(db:Database,actor:Actor,raw:unknown,id?:string) {
  const input=productSchema.parse(raw);
