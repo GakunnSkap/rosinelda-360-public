@@ -6,6 +6,7 @@ import { login,logout,authenticate } from '@/lib/auth/service';
 import { hashPassword } from '@/lib/auth/password';
 import { COOKIE } from '@/lib/auth/session';
 import { AppError,assertActor,audit,uid } from '@/lib/services/common';
+import { quoteSale } from '@/lib/services/pricing';
 import { checkout,voidInvoice } from '@/lib/services/sales';
 import { catalog,saveProduct,deactivateProduct,intake,adjustStock,saveRecipe,setTax,stock,dashboard,savePromotion } from '@/lib/services/catalog';
 import { loginSchema } from '@/lib/validation';
@@ -36,6 +37,7 @@ async function handle(request:NextRequest,context:Context) {
   if(!actor)throw new AppError(401,'Inicie sesión');
   await assertActor(db.client,actor);
   if(path==='session' && method==='GET')return NextResponse.json(actor);
+  if(path==='quotes' && method==='POST')return NextResponse.json(await quoteSale(db,actor,await body()));
   if(path==='checkout' && method==='POST')return NextResponse.json(await checkout(db,actor,await body()));
   if(path==='stock' && method==='GET')return NextResponse.json(await stock(db));
   if(path==='tax' && method==='GET')return NextResponse.json((await query(db.client,"SELECT value FROM settings WHERE key='tax_bps'")).rows[0]);

@@ -17,26 +17,28 @@
   },
   "dependencies": {
     "@libsql/client": "0.18.0",
-    "drizzle-orm": "latest",
-    "lucide-react": "latest",
-    "next": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "zod": "latest"
+    "@vercel/blob": "2.9.0",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "1.89.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "latest",
-    "@tailwindcss/postcss": "latest",
-    "@types/node": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "drizzle-kit": "latest",
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "drizzle-kit": "0.31.11",
     "eslint": "9.39.5",
-    "eslint-config-next": "latest",
-    "tailwindcss": "latest",
-    "tsx": "latest",
-    "typescript": "6.0.x",
-    "vitest": "latest"
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   },
   "type": "module"
 }

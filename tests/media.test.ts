@@ -1,0 +1,3 @@
+import {it,expect} from 'vitest';import sharp from 'sharp';
+import {validateImage,IMAGE_LIMIT} from '../src/lib/services/media';
+it('verifica firma, MIME, tamaño, dimensiones y recodifica una imagen válida',async()=>{const png=await sharp({create:{width:120,height:120,channels:3,background:'#BB1F34'}}).png().toBuffer();expect((await sharp(await validateImage(png,'image/png')).metadata()).format).toBe('webp');await expect(validateImage(png,'image/jpeg')).rejects.toThrow();await expect(validateImage(Buffer.from('<svg/>'),'image/svg+xml')).rejects.toThrow();await expect(validateImage(new Uint8Array(IMAGE_LIMIT+1),'image/png')).rejects.toThrow();});

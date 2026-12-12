@@ -12,9 +12,11 @@ export async function saveProduct(db:Database,actor:Actor,raw:unknown,id?:string
  return write(db,async tx=>{
   await assertActor(tx,actor,true);const productId=id || uid();
   if(id) {
+   if(!input.variantId)throw new AppError(422,'Seleccione la variante exacta para editar');
+   if(!(await query(tx,'SELECT id FROM product_variants WHERE id=? AND product_id=?',[input.variantId,id])).rows.length)throw new AppError(404,'Variante no encontrada');
    const r=await query(tx,'UPDATE products SET name=?,category_id=?,image_url=?,active=? WHERE id=?',[input.name,input.categoryId,input.imageUrl||null,input.active?1:0,id]);
    if(!r.rowsAffected)throw new AppError(404,'Producto no encontrado');
-   await query(tx,'UPDATE product_variants SET name=?,price_cents=? WHERE product_id=? AND id=(SELECT id FROM product_variants WHERE product_id=? ORDER BY id LIMIT 1)',[input.variantName,input.priceCents,id,id]);
+   await query(tx,'UPDATE product_variants SET name=?,price_cents=? WHERE product_id=? AND id=?',[input.variantName,input.priceCents,id,input.variantId]);
   } else {
    await query(tx,'INSERT INTO products(id,category_id,name,image_url,active) VALUES(?,?,?,?,?)',[productId,input.categoryId,input.name,input.imageUrl||null,input.active?1:0]);
    await query(tx,'INSERT INTO product_variants(id,product_id,name,price_cents,active) VALUES(?,?,?,?,1)',[uid(),productId,input.variantName,input.priceCents]);

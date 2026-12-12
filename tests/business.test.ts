@@ -6,14 +6,22 @@ import { join } from 'node:path';
 import { makeDatabase,databaseUrl,query,type Database } from '../src/lib/db';
 import { seed,DEMO_PASSWORD } from '../scripts/seed';
 import { login,logout,authenticate } from '../src/lib/auth/service';
-import { checkout,voidInvoice,totals } from '../src/lib/services/sales';
+import { checkout as actualCheckout,voidInvoice,totals,type PaymentResult } from '../src/lib/services/sales';
 import { saveProduct,setTax,saveRecipe,catalog,intake,adjustStock,dashboard } from '../src/lib/services/catalog';
 import { parseMoney } from '../src/lib/money';
+import { quoteSale } from '../src/lib/services/pricing';
+import type { Actor } from '../src/lib/services/common';
+const quoteCache=new Map<string,Promise<string>>();
+async function checkout(database:Database,actor:Actor,raw:unknown):Promise<PaymentResult>{
+ const input=raw as ReturnType<typeof sale>;const cacheKey=String(input.idempotencyKey);
+ let pending=quoteCache.get(cacheKey);if(!pending){pending=quoteSale(database,actor,{items:input.items,discountCents:input.discountCents,customer:input.customer}).then(q=>q.id);quoteCache.set(cacheKey,pending);}const quoteId=await pending;
+ const r=await actualCheckout(database,actor,{...input,quoteId});if(r.status==='requote')throw new Error('Unexpected requote in legacy scenario');return r;
+}
 let db:Database,dir:string;
 const admin={id:'demo-admin',role:'admin'} as const,cashier={id:'demo-cashier',role:'cashier'} as const;
 const sale=(key='payment-0001',extras:Record<string,unknown>={})=>({idempotencyKey:key,items:[{variantId:'demo-variant-1',quantity:1}],discountCents:0,customer:'Consumidor final',payment:{method:'cash',tenderedCents:1000},...extras});
 const number=async(sql:string)=>Number((await query(db.client,sql)).rows[0].n);
-beforeEach(async()=>{dir=mkdtempSync(join(tmpdir(),'rosinelda-test-'));db=makeDatabase('file:'+join(dir,'test.db'));await db.client.execute('PRAGMA journal_mode=WAL');await migrate(db.orm,{migrationsFolder:'./drizzle'});await seed(db);});
+beforeEach(async()=>{quoteCache.clear();dir=mkdtempSync(join(tmpdir(),'rosinelda-test-'));db=makeDatabase('file:'+join(dir,'test.db'));await db.client.execute('PRAGMA journal_mode=WAL');await migrate(db.orm,{migrationsFolder:'./drizzle'});await seed(db);});
 afterEach(()=>{db.client.close();rmSync(dir,{recursive:true,force:true});});
 describe('persistencia, identidad y restricciones',()=>{
  it('seed idempotente no repone stock ni cambia usuarios y persiste al reabrir',async()=>{
