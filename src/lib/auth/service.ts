@@ -4,10 +4,11 @@ import { type Database,query,write } from '../db';
 import { users } from '../db/schema';
 import { AppError,now,uid,type Actor } from '../services/common';
 import { verifyPassword } from './password';
+import { publicDemo } from './demo';
 const digest=(token:string)=>createHash('sha256').update(token).digest('hex');
-export async function login(db:Database,username:string,password:string) {
- const account=digest(username.toLowerCase());
- const token=randomBytes(32).toString('hex'); const expires=Date.now()+8*60*60*1000;
+export async function login(db:Database,username:string,password:string,network?:string) {
+ const account=digest(username.toLowerCase()+(publicDemo()?':'+(network||'local'):''));
+ const token=randomBytes(32).toString('hex'); const expires=Date.now()+(publicDemo()?2:8)*60*60*1000;
  // Account-based limiter persists across processes; no client-controlled role.
  const r=await query(db.client,'SELECT blocked_until FROM login_attempts WHERE id=?',[account]);
  if(Number(r.rows[0]?.blocked_until || 0)>Date.now()) throw new AppError(429,'Demasiados intentos. Espere 15 minutos');

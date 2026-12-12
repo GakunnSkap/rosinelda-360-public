@@ -1,0 +1,16 @@
+# Procedimiento de infraestructura 006
+Autorización explícita del director recibida en chat: bases Turso demo/pruebas, repositorio privado GitHub y proyecto/despliegue público Vercel, exclusivamente gratuitos. No comprende publicar fotografías.
+
+1. Verificar `gh auth status`, `turso auth whoami`, `turso plan show`, `vercel whoami` y plan Hobby. Login exclusivamente mediante los mecanismos oficiales; nunca copiar secretos al chat.
+2. Revisar historial completo antes del primer push. Se preservan commits; excluir `.env*` salvo ejemplo, DB, node_modules y originales. Open Sans OFL es publicable. Escáner de patrones no equivale a garantía absoluta.
+3. Crear BD `rosinelda-360-demo-006` y `rosinelda-360-test-006` en Free, limitadas a 64 MB; confirmar cuota. Preferir región cercana a `iad1`. Emitir tokens privados con caducidad; nunca argumentos visibles, logs ni commits con sus valores.
+4. Desde entorno CLI privado, URL/token por proceso: ejecutar migraciones existentes y 0003. Inicializar una BD nueva vacía con `NODE_ENV=production`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `REMOTE_DEMO_DATABASE_URL` coincidente y `tsx scripts/initialize-remote-demo.ts --initialize-empty-demo`. El permiso no se configura en Vercel; no existe endpoint ni reset. La transacción verifica vacío y crea datos demo una sola vez.
+5. Pruebas remotas únicamente en BD test, con `REMOTE_TEST_DATABASE_URL` coincidente y `tsx scripts/verify-remote.ts`; casos agregados por ejecución sin borrar producción. No conectar preview/desarrollo al token de demo.
+6. Vercel: enlazar repo privado; configurar variables **production** privadas. Turso URL/token, `PUBLIC_DEMO_MODE=1`, `MEDIA_PUBLICATION_AUTHORIZED=0`. No configurar `LOCAL_PRODUCTION_PREVIEW` ni permisos de seed. Build solo instala/compila, no migra/seed. Proyecto `iad1`, Node24. Preparar Blob vacío sin cargar imágenes; credenciales solo privadas.
+7. Deploy production. Verificar desde URL HTTPS: cookies Secure/HttpOnly/Lax, roles, origen/CSRF, denegación de operaciones de cuentas, login, catálogo/stock/dashboard, venta/pago simulado/factura, rechazo/anulación y persistencia entre recargas/sesiones. Usar únicamente demo, sin datos personales. No ejecutar pruebas destructivas contra esta BD.
+8. Medir navegación pública inicial y capturas principales. No afirmar rendimiento con carga ni producción comercial. Registrar quotas/recursos y resultados sanitizados. Mantener autorización de imágenes en 0 hasta confirmación explícita.
+
+## Límites operativos
+Las cuentas públicas no deben poder impedir el acceso del jurado cambiando contraseñas, roles o usuarios. Su administración se hace fuera de esta demo, mediante un operador autorizado. Rate limit durable en Turso; IP solo hasheada usando cabecera sobrescrita por Vercel. La demo sigue compartida y puede requerir mantenimiento privado si consume su stock ficticio/cuotas. No hay reabastecimiento ni reset público automático. Hobby es solo uso personal/no comercial. Futuro uso comercial requiere revisar el plan con el director; no se contrata ninguno pagado.
+
+Fuentes oficiales: https://vercel.com/docs/plans/hobby ; https://vercel.com/docs/headers/request-headers ; https://vercel.com/docs/cli/blob ; https://docs.turso.tech/cli/installation ; https://turso.tech/pricing .

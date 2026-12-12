@@ -1,0 +1,19 @@
+import {afterEach,beforeEach,expect,it} from 'vitest';
+import {migrate} from 'drizzle-orm/libsql/migrator';
+import {makeDatabase,query,type Database} from '../src/lib/db';
+import {seed} from '../scripts/seed';
+import {login} from '../src/lib/auth/service';
+import {limitRequest} from '../src/lib/auth/demo';
+import {resetPassword,updateUser} from '../src/lib/services/operations';
+import {quoteSale} from '../src/lib/services/pricing';
+import {checkout} from '../src/lib/services/sales';
+let db:Database;const actor={id:'demo-admin',role:'admin'}as const;
+beforeEach(async()=>{db=makeDatabase('file::memory:');await migrate(db.orm,{migrationsFolder:'./drizzle'});await seed(db);process.env.PUBLIC_DEMO_MODE='1';});
+afterEach(()=>{delete process.env.PUBLIC_DEMO_MODE;delete process.env.VERCEL;db.client.close();});
+it('public demo identities cannot be edited or reset even by demo admin',async()=>{await expect(updateUser(db,actor,'demo-cashier',{username:'changed',role:'admin',active:false})).rejects.toMatchObject({status:403});await expect(resetPassword(db,actor,actor.id,{currentPassword:'RosineldaDemo2026!',newPassword:'OtherDemo2026!'},true)).rejects.toMatchObject({status:403});expect((await query(db.client,"SELECT active FROM users WHERE id='demo-cashier'")).rows[0].active).toBe(1);});
+it('durable limiter is atomic, shared between calls and does not retain raw subjects',async()=>{await limitRequest(db,'network-sensitive','login',2);await limitRequest(db,'network-sensitive','login',2);await expect(limitRequest(db,'network-sensitive','login',2)).rejects.toMatchObject({status:429});await limitRequest(db,'other-network','login',2);expect(JSON.stringify((await query(db.client,'SELECT * FROM request_limits')).rows)).not.toContain('network-sensitive');});
+it('attacker login failures do not globally lock the jury account and sessions last two hours',async()=>{for(let n=0;n<5;n++)await expect(login(db,'admin.demo','wrong-password','attacker')).rejects.toMatchObject({status:401});await expect(login(db,'admin.demo','RosineldaDemo2026!','attacker')).rejects.toMatchObject({status:429});const before=Date.now(),s=await login(db,'admin.demo','RosineldaDemo2026!','jury');expect(s.expires-before).toBeGreaterThanOrEqual(7199000);expect(s.expires-before).toBeLessThanOrEqual(7201000);});
+it('public sales store anonymous customer and simulated transfer references',async()=>{const cart={items:[{variantId:'demo-variant-1',quantity:1}],discountCents:0,customer:'Should never be stored'};const quote=await quoteSale(db,actor,cart);await checkout(db,actor,{...cart,quoteId:quote.id,idempotencyKey:'public-demo-test',payment:{method:'transfer',reference:'private-reference'}});expect((await query(db.client,'SELECT customer FROM sales')).rows[0].customer).toBe('Consumidor final');expect((await query(db.client,'SELECT reference FROM payment_attempts')).rows[0].reference).toBe('DEMO');expect(JSON.stringify((await query(db.client,'SELECT snapshot FROM sale_quotes')).rows)).not.toContain('Should never');});
+it('ordinary production seed remains closed without the explicit dedicated empty-db permit',async()=>{const old=process.env.NODE_ENV;Object.assign(process.env,{NODE_ENV:'production'});try{await expect(seed(db)).rejects.toThrow('explicit dedicated');}finally{Object.assign(process.env,{NODE_ENV:old});}});
+
+it('explicit initializer refuses to touch existing remote data inside the write transaction',async()=>{const old=process.env.TURSO_DATABASE_URL;const url='libsql://rosinelda-360-demo-006-test.turso.io';process.env.TURSO_DATABASE_URL=url;try{await expect(seed(db,{url,ack:'INITIALIZE_EMPTY_DEMO_DATABASE'})).rejects.toThrow('nonempty');expect((await query(db.client,'SELECT count(*) n FROM users')).rows[0].n).toBe(2);}finally{if(old===undefined)delete process.env.TURSO_DATABASE_URL;else process.env.TURSO_DATABASE_URL=old;}});

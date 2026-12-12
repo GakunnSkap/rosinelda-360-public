@@ -1,3 +1,4 @@
+import { publicDemo } from '../auth/demo';
 import { query,write,type Database } from '../db';
 import { checkoutSchema,voidSchema } from '../validation';
 import { AppError,assertActor,audit,localDay,now,uid,type Actor } from './common';
@@ -7,7 +8,7 @@ export type PaymentResult={saleId:string;attemptId:string;status:'approved'|'rej
 export type RequoteResult={status:'requote';previous:Quote;quote:Quote;affectedProducts:string[];reasons:string[]};
 export type CheckoutResult=PaymentResult|RequoteResult;
 export async function checkout(db:Database,actor:Actor,raw:unknown):Promise<CheckoutResult>{
- const input=checkoutSchema.parse(raw),cart={items:input.items,discountCents:input.discountCents,customer:input.customer};
+ const input=checkoutSchema.parse(raw);if(publicDemo()){input.customer='Consumidor final';if(input.payment.method==='transfer')input.payment.reference='DEMO';}const cart={items:input.items,discountCents:input.discountCents,customer:input.customer};
  const requestHash=fingerprint({...input,items:[...input.items].sort((a,b)=>a.variantId.localeCompare(b.variantId))});
  return write(db,async tx=>{
   await assertActor(tx,actor);

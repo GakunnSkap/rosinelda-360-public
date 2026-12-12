@@ -4,9 +4,10 @@ import { currentActor } from '@/lib/auth/session';
 import { getDb } from '@/lib/db';
 import { assertActor,AppError,audit,uid } from '@/lib/services/common';
 import { validateImage,IMAGE_LIMIT } from '@/lib/services/media';
+import { protectDemoIdentity } from '@/lib/auth/demo';
 export const runtime='nodejs';
 export async function POST(request:NextRequest){try{
- const actor=await currentActor();if(!actor)throw new AppError(401,'Inicie sesión');await assertActor(getDb().client,actor,true);
+ protectDemoIdentity();const actor=await currentActor();if(!actor)throw new AppError(401,'Inicie sesión');await assertActor(getDb().client,actor,true);
  const origin=request.headers.get('origin');if(!origin||new URL(origin).host!==request.headers.get('host'))throw new AppError(403,'Origen no permitido');
  if(!process.env.BLOB_READ_WRITE_TOKEN||process.env.MEDIA_PUBLICATION_AUTHORIZED!=='1')throw new AppError(503,'Carga remota pendiente de autorización y configuración de Blob');
  const reader=request.body?.getReader();if(!reader)throw new AppError(422,'Seleccione una imagen');let size=0;const chunks:Uint8Array[]=[];

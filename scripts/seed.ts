@@ -1,10 +1,17 @@
 import { getDb,query,write,type Database } from '../src/lib/db';
 import { hashPassword } from '../src/lib/auth/password';
 export const DEMO_PASSWORD='RosineldaDemo2026!';
-export async function seed(db:Database) {
- if(process.env.NODE_ENV==='production') throw new Error('Demo seed is forbidden in production');
+export async function seed(db:Database,permit?:{url:string;ack:string}) {
+ if(process.env.NODE_ENV==='production' || process.env.TURSO_DATABASE_URL?.startsWith('libsql://')) {
+  if(permit?.ack!=='INITIALIZE_EMPTY_DEMO_DATABASE'||!permit.url.startsWith('libsql://rosinelda-360-')||permit.url!==process.env.TURSO_DATABASE_URL||process.env.VERCEL)throw new Error('Remote demo initialization requires explicit dedicated database authorization');
+
+ }
  const hashes=await Promise.all([hashPassword(DEMO_PASSWORD),hashPassword(DEMO_PASSWORD)]);
  await write(db,async tx=>{
+  if(permit){
+  const count=(await query(tx,"SELECT (SELECT COUNT(*) FROM users)+(SELECT COUNT(*) FROM products)+(SELECT COUNT(*) FROM sales)+(SELECT COUNT(*) FROM settings) n")).rows[0].n;
+  if(Number(count)!==0)throw new Error('Remote initializer refuses a nonempty database');
+  }
   for (const [i,role] of ['admin','cashier'].entries()) await query(tx,'INSERT INTO users(id,username,password_hash,role,active) VALUES(?,?,?,?,1) ON CONFLICT(id) DO NOTHING',[`demo-${role}`,role==='admin'?'admin.demo':'cajero.demo',hashes[i],role]);
   for (const [id,name] of [['copas','Copas'],['bebidas','Bebidas'],['cafeteria','Cafetería'],['sabores','Sabores'],['conos','Conos'],['toppings','Toppings']]) await query(tx,'INSERT INTO categories(id,name) VALUES(?,?) ON CONFLICT(id) DO NOTHING',[id,name]);
   const ingredients=[['helado','Helado base demo','g',1000],['fruta','Fruta mixta demo','g',1000],['crema','Crema demo','ml',500],['masa','Masa demo','g',500],['cafe','Café demo','g',100],['leche','Leche demo','ml',500]] as const;

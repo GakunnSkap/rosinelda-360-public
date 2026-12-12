@@ -14,7 +14,7 @@ assets-originals/
 credentials*.json
 auth*.json
 # Entorno local
-node_modules/
+node_modules
 .vercel/
 .turso/
 .venv/
@@ -31,3 +31,5 @@ test-results/
 # Official media: local derivatives only until publication rights confirmed
 public/media/
 !public/fonts/open-sans-variable.woff2
+.vercel
+.env*

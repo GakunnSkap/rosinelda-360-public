@@ -24,3 +24,5 @@ export const loginAttempts = sqliteTable('login_attempts',{id:text('id').primary
 
 export const saleQuotes = sqliteTable('sale_quotes', {id:id(),userId:text('user_id').notNull().references(()=>users.id),cartKey:text('cart_key').notNull(),snapshot:text('snapshot').notNull(),fingerprint:text('fingerprint').notNull(),expiresAt:integer('expires_at').notNull()},t=>[index('quotes_user_expiry').on(t.userId,t.expiresAt),check('quote_json',sql`json_valid(snapshot)`)]);
 export const checkoutRequests = sqliteTable('checkout_requests',{key:text('key').primaryKey(),userId:text('user_id').notNull().references(()=>users.id),requestHash:text('request_hash').notNull(),result:text('result').notNull(),createdAt:text('created_at').notNull()},()=>[check('checkout_result_json',sql`json_valid(result)`)]);
+
+export const requestLimits=sqliteTable('request_limits',{id:id(),windowStart:integer('window_start').notNull(),hits:integer('hits').notNull(),expiresAt:integer('expires_at').notNull()},t=>[index('request_limits_expiry').on(t.expiresAt)]);

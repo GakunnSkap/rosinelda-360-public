@@ -1,3 +1,4 @@
+import { publicDemo } from '../auth/demo';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { type SqlExecutor,type Database,query,write } from '../db';
@@ -33,4 +34,4 @@ export async function storeQuote(tx:SqlExecutor,actor:Actor,input:QuoteCart,snap
  const quote={...snapshot,id:uid(),expiresAt:Date.now()+15*60*1000};
  await query(tx,'INSERT INTO sale_quotes(id,user_id,cart_key,snapshot,fingerprint,expires_at) VALUES(?,?,?,?,?,?)',[quote.id,actor.id,cartKey(input),JSON.stringify(quote),fingerprint(snapshot),quote.expiresAt]);return quote;
 }
-export async function quoteSale(db:Database,actor:Actor,raw:unknown){const input=quoteSchema.parse(raw);return write(db,async tx=>{await assertActor(tx,actor);return storeQuote(tx,actor,input,await priceCart(tx,input));});}
+export async function quoteSale(db:Database,actor:Actor,raw:unknown){const input=quoteSchema.parse(raw);if(publicDemo())input.customer='Consumidor final';return write(db,async tx=>{await assertActor(tx,actor);return storeQuote(tx,actor,input,await priceCart(tx,input));});}

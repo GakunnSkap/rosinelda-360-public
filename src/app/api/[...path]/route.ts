@@ -11,6 +11,7 @@ import { quoteSale } from '@/lib/services/pricing';
 import { checkout,voidInvoice } from '@/lib/services/sales';
 import { catalog,saveProduct,deactivateProduct,intake,adjustStock,saveRecipe,setTax,stock,dashboard,savePromotion } from '@/lib/services/catalog';
 import { loginSchema } from '@/lib/validation';
+import { publicDemo,protectDemoIdentity,limitRequest,networkSubject } from '@/lib/auth/demo';
 export const runtime='nodejs';export const dynamic='force-dynamic';
 type Context={params:Promise<{path:string[]}>};
 async function handle(request:NextRequest,context:Context) {
@@ -27,7 +28,8 @@ async function handle(request:NextRequest,context:Context) {
   async function body(){const text=await request.text();if(Buffer.byteLength(text)>32768)throw new AppError(413,'Solicitud demasiado grande');try{return JSON.parse(text);}catch{throw new AppError(400,'JSON inválido');}}
   const db=getDb(),jar=await cookies();
   if(path==='auth/login' && method==='POST') {
-   const input=loginSchema.parse(await body());const session=await login(db,input.username,input.password);
+   if(publicDemo())await limitRequest(db,networkSubject(request.headers),'login',12);
+   const input=loginSchema.parse(await body());const session=await login(db,input.username,input.password,networkSubject(request.headers));
    jar.set(COOKIE,session.token,{httpOnly:true,secure:process.env.NODE_ENV==='production'&&process.env.LOCAL_PRODUCTION_PREVIEW!=='1',sameSite:'lax',path:'/',expires:new Date(session.expires)});
    return NextResponse.json({role:session.actor.role,mustChangePassword:!!session.actor.mustChangePassword});
   }
@@ -37,6 +39,8 @@ async function handle(request:NextRequest,context:Context) {
   if(path==='promotions' && method==='GET')return NextResponse.json((await query(db.client,'SELECT id,title,description FROM promotions WHERE active=1')).rows);
   if(!actor)throw new AppError(401,'Inicie sesión');
   await assertActor(db.client,actor,false,true);
+  if(publicDemo()&&mutating)await limitRequest(db,jar.get(COOKIE)!.value,path==='quotes'?'quotes':'mutation',path==='quotes'?60:30);
+  if(publicDemo()&&mutating&&(path==='users'||parts[0]==='users'||path==='auth/password'))protectDemoIdentity();
   if(path==='session' && method==='GET')return NextResponse.json(actor);
   if(actor.mustChangePassword&&!['auth/password','session'].includes(path))throw new AppError(403,'Debe cambiar su contraseña antes de operar');
   if(path==='quotes' && method==='POST')return NextResponse.json(await quoteSale(db,actor,await body()));
@@ -89,7 +93,7 @@ async function handle(request:NextRequest,context:Context) {
   throw new AppError(404,'Ruta no encontrada');
  }catch(error) {
   if(error instanceof ZodError)return NextResponse.json({error:'Datos inválidos',issues:error.issues.map(i=>({path:i.path,message:i.message}))},{status:422});
-  if(error instanceof AppError)return NextResponse.json({error:error.message},{status:error.status});
+  if(error instanceof AppError)return NextResponse.json({error:error.message},{status:error.status,headers:error.status===429?{'Retry-After':'60'}:undefined});
   const code=String((error as {code?:string})?.code||'');
   if(code.startsWith('SQLITE_CONSTRAINT_UNIQUE'))return NextResponse.json({error:'Ya existe un registro con esos datos. Revise el nombre de variante o usuario.'},{status:409});
   if(code.startsWith('SQLITE_CONSTRAINT'))return NextResponse.json({error:'Revise los valores y las referencias del registro; no se guardaron los cambios.'},{status:422});

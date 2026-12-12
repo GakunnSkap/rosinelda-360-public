@@ -1,0 +1,10 @@
+.git
+.audit
+.local
+.env*
+!.env.example
+public/media
+node_modules
+.next
+test-results
+playwright-report
