@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto';
-import {writeFileSync} from 'node:fs';
+import {writeFileSync,mkdirSync} from 'node:fs';
 import {makeDatabase,query,write} from '../src/lib/db';
 import {quoteSale} from '../src/lib/services/pricing';
 import {checkout,voidInvoice} from '../src/lib/services/sales';
@@ -7,6 +7,7 @@ import {saveProduct} from '../src/lib/services/catalog';
 import {login,authenticate} from '../src/lib/auth/service';
 const url=process.env.TURSO_DATABASE_URL||'';
 if(!url.startsWith('libsql://rosinelda-360-test-006-')||process.env.REMOTE_TEST_DATABASE_URL!==url||process.env.VERCEL)throw new Error('Refuses destructive checks outside dedicated explicitly matched test DB');
+mkdirSync('.audit/task-006',{recursive:true,mode:0o700});
 const db=makeDatabase(url,process.env.TURSO_AUTH_TOKEN),run=randomUUID(),results:{name:string;status:string;ms:number}[]=[];
 const admin={id:'demo-admin',role:'admin'}as const,cashier={id:'demo-cashier',role:'cashier'}as const;
 function check(value:unknown,message:string):asserts value{if(!value)throw new Error(message);}

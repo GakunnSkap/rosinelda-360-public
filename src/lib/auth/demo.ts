@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { query,write,type Database } from '../db';
 import { AppError } from '../services/common';
-export const publicDemo=()=>process.env.PUBLIC_DEMO_MODE==='1';
+export const publicDemo=()=>process.env.EVALUATION_DEMO_MODE==='1';
 export function protectDemoIdentity(){if(publicDemo())throw new AppError(403,'Las cuentas de la demo pública están protegidas. Contacte al responsable para administrar accesos.');}
 export function networkSubject(headers:Headers){return process.env.VERCEL ? (headers.get('x-forwarded-for')||'unknown').split(',')[0].trim().slice(0,100) : 'local';}
 // Durable atomic fixed window: shared by serverless instances. No raw IP retained.
