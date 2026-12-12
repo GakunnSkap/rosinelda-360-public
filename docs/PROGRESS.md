@@ -22,3 +22,13 @@ Pruebas comerciales: 17 aprobadas, incluidas persistencia, restricciones, autent
 Auxiliares nuevos privados: `.audit/task-003-menu-mobile.png`, `.audit/task-003-pos-desktop.png` (inspeccionadas), logs de validación final y manifiesto de transferencia. Documentación 001 y hojas originales conservadas. No se releyeron fotografías ni repitió auditoría de recursos.
 
 Desarrollo preparado en /tmp por restricciones de escritura del entorno y transferido al directorio existente con permiso, sin reemplazar la auditoría local ni cambios ajenos. Git local y commits por hitos. Informe 003, README y DATABASE.md documentan uso, ERD, invariantes, IA, credenciales demo y limitaciones. Esperar instrucciones del supervisor.
+
+
+## Tarea 004 — auditoría funcional y visual (2026-12-11)
+Aplicación a460490 conservada. Se inició Next.js local con BD de auditoría aislada y se capturaron 43 imágenes: escritorio 1440×900, móvil 390×844 y POS tablet 1024×768, con suplementos completos y estados de carga/error/vacío. Las doce interfaces pedidas existen como página/estado; pago es formulario integrado. No se agregaron pantallas ni funcionalidades.
+
+Se reutilizaron 17 pruebas comerciales y 4 E2E aprobadas de 003 (mismos hashes), sin repetir suites/build/instalación. Siete controles nuevos de riesgos sin cobertura visual/integrada: cinco correctos y dos fallos: URL de imagen no renderizada y POS abierto con importe estimado obsoleto (503) que cobra precio actualizado (575) sin reconfirmación. Precio después de recarga, rechazo persistido sin consumo, factura, dashboard desde BD y diez permisos de escritura del cajero correctos.
+
+Hallazgos visuales: carrito móvil después de ~4635 px; recibo tablet mayor que viewport; tabla admin 582 px en contenedor 358 px; límites de contraste de bordes; navegación/identidad provisionales y estados no uniformes. Informe SUPERVISOR_REPORT_004.md, TEST_COVERAGE y CAPTURE_INDEX en paquete. Sin rediseño, correcciones funcionales, dependencias nuevas, despliegue o publicación. Se corrigieron exclusivamente esperas/selectores del arnés; observación intermitente de transición login documentada.
+
+Paquete de transferencia: /home/gakunn/Downloads/ROSINELDA_SUPERVISOR_004.zip, comprobado por CRC y hashes de miembros. Incluye esquema/migración, informes 003/004, DATABASE, PROGRESS, DECISIONS, pruebas/cobertura y capturas; sin BD, credenciales ni originales. Auxiliares locales privados en .audit/task-004/. Esperar al supervisor.

@@ -47,3 +47,11 @@ P002: confirmar derechos de publicación de recursos y licencias de fuentes; apo
 P003: aprobar nombres comerciales, variantes, precios, recetas, costos, impuestos y datos de operación para el alcance que se confirme.
 P004: decidir alcance, stack y arquitectura después de cerrar P001; revisar diferenciadores contra pesos oficiales.
 P005: resolver acceso Vercel y Turso cuando sea necesario; GitHub ya autenticado. No requiere compartir secretos por chat.
+
+
+## Tarea 004 — decisiones de auditoría (2026-12-11)
+- D015: conservar implementación del commit a460490; evaluación contra requisitos ya documentados, sin repetir auditorías de recursos ni suites suficientes de 003.
+- D016: usar BD libSQL aislada en /tmp y Playwright/Chromium existente para capturas y controles nuevos; no tocar base operativa. Calidad JPEG 82 y suplementos completos, sin alterar UI para mejorar las capturas.
+- D017: registrar los dos fallos confirmados (imagen ausente y precio obsoleto en POS abierto) y carencias visuales/operativas; no corregirlos sin una fase posterior. Edición de múltiples variantes señalada como riesgo estático, no como prueba dinámica fallida.
+- D018: preservar fuente primaria pendiente del concurso y Vibe Pack como no verificados; no confundir pruebas libSQL locales con Turso/Vercel desplegados ni cobertura de casos con porcentaje instrumental.
+- D019: empaquetar por lista explícita de archivos, excluir secretos, BD, dependencias y recursos originales; verificar integridad y tamaño. Infraestructura de auditoría privada, sin cambios funcionales ni publicación.
