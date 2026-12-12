@@ -25,11 +25,11 @@ export async function login(db:Database,username:string,password:string) {
   await query(tx,'INSERT INTO sessions(id,user_id,expires_at,created_at) VALUES(?,?,?,?)',[digest(token),user.id,expires,Date.now()]);
   await query(tx,'INSERT INTO audit_events(id,actor_id,action,entity_id,details,created_at) VALUES(?,?,?,?,?,?)',[uid(),user.id,'login',user.id,'{}',now()]);
  });
- return {token,expires,actor:{id:user.id,role:user.role} satisfies Actor};
+ return {token,expires,actor:{id:user.id,role:user.role,...(user.mustChangePassword?{mustChangePassword:true}:{})} satisfies Actor};
 }
 export async function authenticate(db:Database,token:string|undefined):Promise<Actor|null> {
  if(!token || !/^[a-f0-9]{64}$/.test(token)) return null;
- const r=await query(db.client,'SELECT u.id,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.id=? AND s.expires_at>? AND u.active=1',[digest(token),Date.now()]);
- const u=r.rows[0];return u ? {id:String(u.id),role:u.role as Actor['role']} : null;
+ const r=await query(db.client,'SELECT u.id,u.role,u.must_change_password FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.id=? AND s.expires_at>? AND u.active=1',[digest(token),Date.now()]);
+ const u=r.rows[0];return u ? {id:String(u.id),role:u.role as Actor['role'],...(u.must_change_password?{mustChangePassword:true}:{})} : null;
 }
 export async function logout(db:Database,token:string) {await write(db,tx=>query(tx,'DELETE FROM sessions WHERE id=?',[digest(token)]));}

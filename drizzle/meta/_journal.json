@@ -15,6 +15,13 @@
       "when": 1797082469333,
       "tag": "0001_right_major_mapleleaf",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797082920744,
+      "tag": "0002_parched_malice",
+      "breakpoints": true
     }
   ]
 }

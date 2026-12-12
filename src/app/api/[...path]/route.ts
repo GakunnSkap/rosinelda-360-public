@@ -2,6 +2,7 @@ import { NextRequest,NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { z,ZodError } from 'zod';
 import { getDb,query,write } from '@/lib/db';
+import { saveVariant,saveIngredient,updateUser,resetPassword,setInstitution,institution,promotions,invoicePage,movementsPage } from '@/lib/services/operations';
 import { login,logout,authenticate } from '@/lib/auth/service';
 import { hashPassword } from '@/lib/auth/password';
 import { COOKIE } from '@/lib/auth/session';
@@ -28,16 +29,19 @@ async function handle(request:NextRequest,context:Context) {
   if(path==='auth/login' && method==='POST') {
    const input=loginSchema.parse(await body());const session=await login(db,input.username,input.password);
    jar.set(COOKIE,session.token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',expires:new Date(session.expires)});
-   return NextResponse.json({role:session.actor.role});
+   return NextResponse.json({role:session.actor.role,mustChangePassword:!!session.actor.mustChangePassword});
   }
   const actor=await authenticate(db,jar.get(COOKIE)?.value);
   if(path==='auth/logout' && method==='POST') {if(jar.get(COOKIE)?.value)await logout(db,jar.get(COOKIE)!.value);jar.delete(COOKIE);return NextResponse.json({ok:true});}
   if(path==='catalog' && method==='GET')return NextResponse.json(await catalog(db));
   if(path==='promotions' && method==='GET')return NextResponse.json((await query(db.client,'SELECT id,title,description FROM promotions WHERE active=1')).rows);
   if(!actor)throw new AppError(401,'Inicie sesión');
-  await assertActor(db.client,actor);
+  await assertActor(db.client,actor,false,true);
   if(path==='session' && method==='GET')return NextResponse.json(actor);
+  if(actor.mustChangePassword&&!['auth/password','session'].includes(path))throw new AppError(403,'Debe cambiar su contraseña antes de operar');
   if(path==='quotes' && method==='POST')return NextResponse.json(await quoteSale(db,actor,await body()));
+  if(path==='auth/password' && method==='PUT')return NextResponse.json(await resetPassword(db,actor,actor.id,await body(),true));
+  if(actor.mustChangePassword&&path!=='session')throw new AppError(403,'Debe cambiar su contraseña antes de operar');
   if(path==='checkout' && method==='POST')return NextResponse.json(await checkout(db,actor,await body()));
   if(path==='stock' && method==='GET')return NextResponse.json(await stock(db));
   if(path==='tax' && method==='GET')return NextResponse.json((await query(db.client,"SELECT value FROM settings WHERE key='tax_bps'")).rows[0]);
@@ -46,10 +50,20 @@ async function handle(request:NextRequest,context:Context) {
    if(!inv)throw new AppError(404,'Factura no encontrada');
    return NextResponse.json({...inv,items:(await query(db.client,'SELECT product_name,variant_name,quantity,unit_price_cents FROM sale_items WHERE sale_id=?',[inv.sale_id])).rows});
   }
+  if(path==='invoices' && method==='GET' && request.nextUrl.searchParams.has('page'))return NextResponse.json(await invoicePage(db,request.nextUrl.searchParams));
   if(path==='invoices' && method==='GET')return NextResponse.json((await query(db.client,'SELECT i.*,s.total_cents,s.customer FROM invoices i JOIN sales s ON s.id=i.sale_id ORDER BY i.number DESC LIMIT 100')).rows);
   // Everything below this boundary requires an administrator, including reads.
   await assertActor(db.client,actor,true);
   if(parts[0]==='invoices' && parts[2]==='void' && parts.length===3 && method==='POST')return NextResponse.json(await voidInvoice(db,actor,parts[1],await body()));
+  if(path==='settings/institution' && method==='GET')return NextResponse.json(await institution(db));
+  if(path==='settings/institution' && method==='PUT')return NextResponse.json(await setInstitution(db,actor,await body()));
+  if(path==='variants' && method==='POST')return NextResponse.json(await saveVariant(db,actor,await body()),{status:201});
+  if(parts[0]==='variants' && parts.length===2 && method==='PUT')return NextResponse.json(await saveVariant(db,actor,await body(),parts[1]));
+  if(path==='ingredients' && method==='POST')return NextResponse.json(await saveIngredient(db,actor,await body()),{status:201});
+  if(parts[0]==='ingredients' && parts.length===2 && method==='PUT')return NextResponse.json(await saveIngredient(db,actor,await body(),parts[1]));
+  if(parts[0]==='users' && parts.length===2 && method==='PUT')return NextResponse.json(await updateUser(db,actor,parts[1],await body()));
+  if(parts[0]==='users' && parts[2]==='password' && method==='PUT')return NextResponse.json(await resetPassword(db,actor,parts[1],await body()));
+  if(path==='movements' && method==='GET' && request.nextUrl.searchParams.has('page'))return NextResponse.json(await movementsPage(db,request.nextUrl.searchParams));
   if(path==='dashboard' && method==='GET')return NextResponse.json(await dashboard(db));
   if(path==='products' && method==='GET')return NextResponse.json(await catalog(db,true));
   if(path==='products' && method==='POST')return NextResponse.json(await saveProduct(db,actor,await body()),{status:201});
@@ -63,14 +77,14 @@ async function handle(request:NextRequest,context:Context) {
   if(path==='batches' && method==='GET')return NextResponse.json((await query(db.client,'SELECT * FROM inventory_batches ORDER BY expires_on,id')).rows);
   if(path==='movements' && method==='GET')return NextResponse.json((await query(db.client,'SELECT * FROM inventory_movements ORDER BY created_at DESC LIMIT 100')).rows);
   if(path==='settings/tax' && method==='PUT')return NextResponse.json(await setTax(db,actor,await body()));
-  if(path==='admin/promotions' && method==='GET')return NextResponse.json((await query(db.client,'SELECT * FROM promotions')).rows);
+  if(path==='admin/promotions' && method==='GET')return NextResponse.json(await promotions(db));
   if(path==='admin/promotions' && method==='POST')return NextResponse.json(await savePromotion(db,actor,await body()));
   if(parts[0]==='admin' && parts[1]==='promotions' && parts.length===3 && method==='PUT')return NextResponse.json(await savePromotion(db,actor,await body(),parts[2]));
-  if(path==='users' && method==='GET')return NextResponse.json((await query(db.client,'SELECT id,username,role,active FROM users ORDER BY username')).rows);
+  if(path==='users' && method==='GET')return NextResponse.json((await query(db.client,'SELECT id,username,role,active,must_change_password FROM users ORDER BY username')).rows);
   if(path==='users' && method==='POST') {
    const input=z.object({username:z.string().regex(/^[a-z0-9._-]{3,60}$/),password:z.string().min(12).max(128),role:z.enum(['admin','cashier'])}).strict().parse(await body());
    const passwordHash=await hashPassword(input.password),id=uid();
-   await write(db,async tx=>{await assertActor(tx,actor,true);await query(tx,'INSERT INTO users(id,username,password_hash,role,active) VALUES(?,?,?,?,1)',[id,input.username,passwordHash,input.role]);await audit(tx,actor,'user.created',id,{role:input.role});});return NextResponse.json({id},{status:201});
+   await write(db,async tx=>{await assertActor(tx,actor,true);await query(tx,'INSERT INTO users(id,username,password_hash,role,active,must_change_password) VALUES(?,?,?,?,1,1)',[id,input.username,passwordHash,input.role]);await audit(tx,actor,'user.created',id,{role:input.role});});return NextResponse.json({id},{status:201});
   }
   throw new AppError(404,'Ruta no encontrada');
  }catch(error) {

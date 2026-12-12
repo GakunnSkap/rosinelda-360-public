@@ -1,0 +1,2 @@
+import {redirect} from 'next/navigation';import {currentActor} from '@/lib/auth/session';import {PasswordForm} from '@/components/settings';
+export default async function ChangePassword(){const actor=await currentActor();if(!actor)redirect('/login');return <section className="login"><h1>Protege tu acceso</h1><p>{actor.mustChangePassword?'Tu contraseña fue restablecida. Elige una nueva antes de continuar.':'Actualiza tu contraseña. Se cerrarán tus sesiones anteriores.'}</p><PasswordForm/></section>;}
