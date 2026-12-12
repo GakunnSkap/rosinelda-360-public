@@ -63,5 +63,8 @@ export async function dashboard(db:Database){
  const totals=(await query(db.client,"SELECT COUNT(*) count,COALESCE(SUM(total_cents),0) total_cents FROM sales WHERE status='completed' AND substr(datetime(completed_at,'-5 hours'),1,10)=?",[day])).rows[0];
  const top=(await query(db.client,"SELECT si.product_name,SUM(si.quantity) quantity FROM sale_items si JOIN sales s ON s.id=si.sale_id WHERE s.status='completed' AND substr(datetime(s.completed_at,'-5 hours'),1,10)=? GROUP BY si.product_name ORDER BY quantity DESC LIMIT 5",[day])).rows;
  const methods=(await query(db.client,"SELECT p.method,SUM(p.amount_cents) total_cents FROM payment_attempts p JOIN sales s ON s.id=p.sale_id WHERE p.status='approved' AND s.status='completed' AND substr(datetime(s.completed_at,'-5 hours'),1,10)=? GROUP BY p.method",[day])).rows;
- return {day,totals,top,methods,lowStock:(await stock(db)).filter(i=>Number(i.available_units)<Number(i.minimum_units))};
+ const start=new Date(day+'T12:00:00Z');start.setUTCDate(start.getUTCDate()-6);const startDay=start.toISOString().slice(0,10);
+ const daily=(await query(db.client,"SELECT substr(datetime(completed_at,'-5 hours'),1,10) day,COUNT(*) count,SUM(total_cents) total_cents FROM sales WHERE status='completed' AND substr(datetime(completed_at,'-5 hours'),1,10) BETWEEN ? AND ? GROUP BY day ORDER BY day",[startDay,day])).rows;
+ const series=Array.from({length:7},(_,i)=>{const date=new Date(start);date.setUTCDate(date.getUTCDate()+i);const key=date.toISOString().slice(0,10),r=daily.find(r=>r.day===key);return {day:key,count:Number(r?.count||0),totalCents:Number(r?.total_cents||0)};});
+ return {day,totals,top,methods,series,lowStock:(await stock(db)).filter(i=>Number(i.available_units)<Number(i.minimum_units))};
 }
