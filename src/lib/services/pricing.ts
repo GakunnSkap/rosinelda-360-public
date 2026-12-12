@@ -9,7 +9,7 @@ export type Recipe={ingredientId:string;name:string;unit:string;units:number};
 export type QuoteLine={variantId:string;productId:string;productName:string;variantName:string;quantity:number;unitPriceCents:number;recipe:Recipe[]};
 export type Quote={id:string;lines:QuoteLine[];subtotal:number;discount:number;taxBps:number;tax:number;total:number;promotionFingerprint:string;customer:string;expiresAt:number};
 export function totals(subtotal:number,discount:number,taxBps:number){
- if(![subtotal,discount,taxBps].every(Number.isSafeInteger)||subtotal<0||discount<0||discount>subtotal||taxBps<0||taxBps>10000)throw new AppError(422,'Importes inválidos');
+ if(![subtotal,discount,taxBps].every(Number.isSafeInteger)||subtotal<0||subtotal>2147483647||discount<0||discount>2147483647||discount>subtotal||taxBps<0||taxBps>10000)throw new AppError(422,'Importes inválidos');
  const tax=Math.floor(((subtotal-discount)*taxBps+5000)/10000),total=subtotal-discount+tax;
  if(!Number.isSafeInteger(total)||total>2147483647)throw new AppError(422,'Total fuera de rango');
  return {subtotal,discount,taxBps,tax,total};

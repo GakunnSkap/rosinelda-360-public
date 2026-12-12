@@ -28,7 +28,7 @@ async function handle(request:NextRequest,context:Context) {
   const db=getDb(),jar=await cookies();
   if(path==='auth/login' && method==='POST') {
    const input=loginSchema.parse(await body());const session=await login(db,input.username,input.password);
-   jar.set(COOKIE,session.token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',expires:new Date(session.expires)});
+   jar.set(COOKIE,session.token,{httpOnly:true,secure:process.env.NODE_ENV==='production'&&process.env.LOCAL_PRODUCTION_PREVIEW!=='1',sameSite:'lax',path:'/',expires:new Date(session.expires)});
    return NextResponse.json({role:session.actor.role,mustChangePassword:!!session.actor.mustChangePassword});
   }
   const actor=await authenticate(db,jar.get(COOKIE)?.value);
@@ -90,6 +90,9 @@ async function handle(request:NextRequest,context:Context) {
  }catch(error) {
   if(error instanceof ZodError)return NextResponse.json({error:'Datos inválidos',issues:error.issues.map(i=>({path:i.path,message:i.message}))},{status:422});
   if(error instanceof AppError)return NextResponse.json({error:error.message},{status:error.status});
+  const code=String((error as {code?:string})?.code||'');
+  if(code.startsWith('SQLITE_CONSTRAINT_UNIQUE'))return NextResponse.json({error:'Ya existe un registro con esos datos. Revise el nombre de variante o usuario.'},{status:409});
+  if(code.startsWith('SQLITE_CONSTRAINT'))return NextResponse.json({error:'Revise los valores y las referencias del registro; no se guardaron los cambios.'},{status:422});
   return NextResponse.json({error:'No se pudo completar la operación. Revise los datos e intente de nuevo.'},{status:500});
  }
 }

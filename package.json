@@ -10,10 +10,13 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "pnpm build && playwright test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
-    "db:seed": "tsx scripts/seed.ts"
+    "db:seed": "tsx scripts/seed.ts",
+    "media:prepare": "python3 scripts/prepare-media.py",
+    "media:apply": "tsx scripts/apply-media.ts",
+    "media:upload": "tsx scripts/upload-media.ts"
   },
   "dependencies": {
     "@libsql/client": "0.18.0",

@@ -10,7 +10,9 @@ export function makeDatabase(url: string, authToken?: string) {
 }
 export function databaseUrl(env: NodeJS.ProcessEnv = process.env) {
   const url = env.TURSO_DATABASE_URL;
-  if (env.NODE_ENV === 'production' && (!url?.startsWith('libsql://') || !env.TURSO_AUTH_TOKEN)) throw new Error('Production requires an explicit Turso libsql:// URL and token');
+  if(env.LOCAL_PRODUCTION_PREVIEW==='1'&&env.VERCEL)throw new Error('Local preview is forbidden on Vercel');
+  const preview=env.LOCAL_PRODUCTION_PREVIEW==='1'&&!env.VERCEL&&url?.startsWith('file:');
+  if (env.NODE_ENV === 'production' && !preview && (!url?.startsWith('libsql://') || !env.TURSO_AUTH_TOKEN)) throw new Error('Production requires an explicit Turso libsql:// URL and token');
   if (url && !url.startsWith('file:') && !url.startsWith('libsql://')) throw new Error('Unsupported database protocol');
   return url || 'file:.local/rosinelda.db';
 }

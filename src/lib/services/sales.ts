@@ -21,9 +21,11 @@ export async function checkout(db:Database,actor:Actor,raw:unknown):Promise<Chec
   const current=await priceCart(tx,cart);
   if(saved.cart_key!==cartKey(cart)||saved.fingerprint!==fingerprint(current)||Number(saved.expires_at)<Date.now()){
    const quote=await storeQuote(tx,actor,cart,current);
-   const affectedProducts=quote.lines.filter(l=>!previous.lines.some(p=>p.variantId===l.variantId&&p.quantity===l.quantity&&p.unitPriceCents===l.unitPriceCents&&fingerprint(p.recipe)===fingerprint(l.recipe))).map(l=>l.productName);
+   const affectedProducts=quote.lines.filter(l=>!previous.lines.some(p=>p.variantId===l.variantId&&p.quantity===l.quantity&&p.unitPriceCents===l.unitPriceCents&&p.productName===l.productName&&p.variantName===l.variantName&&fingerprint(p.recipe)===fingerprint(l.recipe))).map(l=>l.productName);
    const reasons=[...(previous.taxBps!==quote.taxBps?['Cambió el IVA']:[]),...(previous.discount!==quote.discount?['Cambió el descuento']:[]),...(previous.promotionFingerprint!==quote.promotionFingerprint?['Cambió la información de promociones']:[]),...(Number(saved.expires_at)<Date.now()?['Cotización vencida']:[])];
-   if(affectedProducts.length)reasons.push('Cambió el precio, cantidad o receta de los productos');
+   for(const l of previous.lines)if(!quote.lines.some(n=>n.variantId===l.variantId))affectedProducts.push(l.productName);
+   if(affectedProducts.length)reasons.push('Cambió la información de los productos');
+   if(!affectedProducts.length&&reasons.length)affectedProducts.push(...quote.lines.map(l=>l.productName));
    if(saved.cart_key!==cartKey(cart)&&!reasons.length)reasons.push('Cambió el contenido de la venta');
    return finish({status:'requote',previous,quote,affectedProducts,reasons});
   }

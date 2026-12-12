@@ -1,6 +1,7 @@
 import { test,expect } from '@playwright/test';
 const origin='http://127.0.0.1:3103';
 async function signIn(page:import('@playwright/test').Page,user:string){await page.goto('/login');await page.getByLabel('Usuario',{exact:true}).fill(user);await page.getByLabel('Contraseña',{exact:true}).fill('RosineldaDemo2026!');await page.getByRole('button',{name:'Iniciar sesión'}).click();await expect(page).toHaveURL(user==='admin.demo'?/\/admin$/:/\/pos$/);}
+async function preparePayment(page:import('@playwright/test').Page){await page.getByRole('button',{name:'Revisar venta',exact:false}).click();await page.getByRole('button',{name:'Cotizar y revisar',exact:true}).click();await expect(page.getByRole('button',{name:/Confirmar pago/})).toBeVisible();}
 test('catálogo persistente, navegación móvil y acceso protegido',async({page,request})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/menu');await expect(page.getByRole('heading',{name:'Copa Rosinelda',exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
  await page.screenshot({path:'.audit/task-003-menu-mobile.png',fullPage:true});
@@ -9,7 +10,7 @@ test('catálogo persistente, navegación móvil y acceso protegido',async({page,
 test('cajero vende, ve factura y no administra; sesión HttpOnly y logout',async({page})=>{
  await signIn(page,'cajero.demo');
  const cookies=await page.context().cookies();expect(cookies.find(c=>c.name==='rosinelda_session')?.httpOnly).toBe(true);expect(cookies.find(c=>c.name==='rosinelda_session')?.sameSite).toBe('Lax');
- await page.getByRole('button',{name:'Agregar Copa Rosinelda',exact:true}).click();await page.getByRole('button',{name:'Cobrar venta',exact:true}).click();await expect(page.getByRole('status')).toContainText('Venta registrada');await page.getByRole('link',{name:'Ver factura'}).click();await expect(page.getByRole('heading',{name:/Factura INT-/})).toBeVisible();await expect(page.getByRole('button',{name:'Anular factura'})).toHaveCount(0);
+ await page.getByRole('button',{name:'Agregar Copa Rosinelda',exact:true}).click();await preparePayment(page);await page.getByRole('button',{name:/Confirmar pago/}).click();await expect(page.getByRole('status')).toContainText('Venta registrada');await page.getByRole('link',{name:'Ver factura',exact:true}).click();await expect(page.getByRole('heading',{name:/Factura INT-/})).toBeVisible();await expect(page.getByRole('button',{name:'Anular factura'})).toHaveCount(0);
  const denied=await page.request.post('/api/products',{headers:{Origin:origin},data:{name:'Prohibido',categoryId:'copas',priceCents:1}});expect(denied.status()).toBe(403);
  const csrf=await page.request.post('/api/checkout',{headers:{Origin:'https://foreign.invalid'},data:{}});expect(csrf.status()).toBe(403);
  await page.goto('/admin/usuarios');await expect(page).toHaveURL(/\/pos$/);
@@ -30,6 +31,6 @@ test('una respuesta perdida se recupera reutilizando la misma clave sin duplicar
   if(first){first=false;const response=await route.fetch();invoiceIds.push((await response.json()).invoiceId);await route.abort('failed');}
   else {const response=await route.fetch();invoiceIds.push((await response.json()).invoiceId);await route.fulfill({response});}
  });
- await page.getByRole('button',{name:'Agregar Copa Rosinelda',exact:true}).click();await page.getByRole('button',{name:'Cobrar venta',exact:true}).click();await expect(page.getByText('Resultado no confirmado.',{exact:false})).toBeVisible();await expect(page.getByRole('combobox',{name:/Forma de pago/})).toBeDisabled();
- await page.getByRole('button',{name:'Cobrar venta',exact:true}).click();await expect(page.getByRole('status')).toContainText('Venta registrada');expect(keys).toHaveLength(2);expect(keys[0]).toBe(keys[1]);expect(invoiceIds[0]).toBe(invoiceIds[1]);
+ await page.getByRole('button',{name:'Agregar Copa Rosinelda',exact:true}).click();await preparePayment(page);await page.getByRole('button',{name:/Confirmar pago/}).click();await expect(page.getByText('El resultado no se confirmó.',{exact:false})).toBeVisible();await expect(page.getByRole('button',{name:'Efectivo',exact:true})).toBeDisabled();
+ await page.getByRole('button',{name:'Reintentar mismo pago',exact:true}).click();await expect(page.getByRole('status')).toContainText('Venta registrada');expect(keys).toHaveLength(2);expect(keys[0]).toBe(keys[1]);expect(invoiceIds[0]).toBe(invoiceIds[1]);
 });
