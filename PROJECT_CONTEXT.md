@@ -3,7 +3,7 @@ Fecha de auditoría: 2026-12-11 (America/Guayaquil).
 
 Solución comercial y promocional para Rosinelda, heladería, frutería y cafetería de Ibarra, fundada en 1988 (manual de branding, p. 1, §01). El director establece como objetivo ganar VibeThon 2026. Bases verificadas por supervisor externo en Tarea 003; PDF original aún no disponible localmente.
 
-Estado: Tarea 005 en transformación funcional y visual. Stack y monolito modular aprobados por el supervisor; autorización para implementar fundamentos locales. Sin recursos remotos ni publicación. Drive oficial confirmado como Vibe Pack; SVG pendiente. Nueva guía de siete colores y Open Sans reemplaza la paleta anterior.
+Estado: Tarea 005 completada y validada localmente; ver docs/SUPERVISOR_REPORT_005.md. Stack y monolito modular aprobados por el supervisor; autorización para implementar fundamentos locales. Sin recursos remotos ni publicación. Drive oficial confirmado como Vibe Pack; SVG pendiente. Nueva guía de siete colores y Open Sans reemplaza la paleta anterior.
 
 ## Documentos de referencia
 - docs/REQUIREMENTS.md: requisitos confirmados, pendientes y fuentes.
@@ -19,3 +19,5 @@ Recursos originales externos: `/home/gakunn/Downloads/Rosinelda ` (espacio final
 
 ## Fundamentos aprobados
 Next.js App Router, TypeScript estricto, pnpm, Tailwind, componentes accesibles propios, Lucide, Drizzle, @libsql/client, Zod, Vitest y Playwright. libSQL local para desarrollo/pruebas; Turso obligatorio en producción. Ver docs/DATABASE.md y docs/SUPERVISOR_REPORT_003.md.
+
+Documentos vigentes: REQUIREMENTS_005.md, TEST_RESULTS_005.md, DEPLOYMENT_BLOCKERS_005.md y MEDIA_MANIFEST.json. Sin publicación ni recursos remotos; SVG/contacto/derechos pendientes.

@@ -1,3 +1,8 @@
+# Estado vigente — actualización Tarea 005
+Ver REQUIREMENTS_005.md para la matriz implementada y probada. Tarea 005 autoriza A–H, sustituye la paleta antigua por siete colores, aprueba Open Sans y confirma Drive Rosinelda como Pack. SVG sigue pendiente. Implementación local completada; despliegue/publicación/recursos remotos no autorizados.
+
+---
+## Registro de requisitos del supervisor y auditorías anteriores
 # Requisitos vigentes — Tarea 003
 Procedencia: bases oficiales verificadas por supervisor externo, comunicadas en Tarea 003 el 2026-12-11. El PDF original aún no está disponible localmente; no se atribuyen páginas no verificadas. La auditoría de Tarea 001 se conserva debajo como registro histórico.
 

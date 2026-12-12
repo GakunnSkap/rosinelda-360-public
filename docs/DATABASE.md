@@ -1,3 +1,25 @@
+# Modelo vigente — actualización Tarea 005
+21 tablas. Migraciones nuevas: 0001 (sale_quotes, checkout_requests) y 0002 (users.must_change_password). Las garantías anteriores se conservan y prueban.
+
+```mermaid
+erDiagram
+ users ||--o{ sale_quotes : solicita
+ users ||--o{ checkout_requests : confirma
+ users ||--o{ sessions : autentica
+ sales ||--o{ payment_attempts : intenta
+ sales ||--|{ sale_items : conserva
+ sales ||--o| invoices : emite
+```
+
+sale_quotes: PK aleatoria, FK usuario, cart_key, snapshot JSON, fingerprint y expiración. Contiene líneas/nombres/variantes/precios/cantidades/recetas, impuesto, descuento y revisión de promociones. checkout_requests: clave PK global, FK actor, hash canónico de solicitud y resultado JSON; preserva reconfirmaciones y resultados aprobados/rechazados. El hash incluye quoteId y cuerpo validado. JSON CHECK e índices de usuario/caducidad.
+
+Cobro: autenticar actor → buscar resultado idempotente → cargar cotización propia → recalcular precio/IVA/descuento/receta/promociones dentro de write transaction → comparar. Divergencia guarda nueva cotización/resultado requote y no crea venta aprobada, pago aprobado, factura o consumo. Sin divergencia, reutiliza venta pendiente propia o crea nueva, aplica snapshots actuales y ejecuta la operación atómica existente. Rechazo comercial queda persistido sin stock/factura. Cotizaciones e intentos conservan información de su momento; factura/venta finalizada no se reescribe.
+
+No se trata un total del cliente como autoridad. Reintentos confirmados se resuelven antes de caducidad/reprecio para no duplicar. Nueva cotización aceptada requiere una clave de intento nueva; siempre vuelve a verificarse. Las promociones actuales son informativas: su revisión forma parte del fingerprint, sin inventar un motor de descuentos.
+
+users.must_change_password restringe sesión a cambio de contraseña/logout; reset revoca sesiones. Edición/desactivación del último admin se comprueba bajo transacción de escritura. Unidad de insumo existente inmutable. Historial de lotes/movimientos y límites anteriores siguen vigentes. El resto del ERD y tablas se conserva abajo; el número histórico de 19 se amplió a 21.
+
+---
 # Base de datos e invariantes
 Fuente de requisitos: bases verificadas por supervisor externo, Tarea 003. PDF original aún no disponible localmente. Esquema: `src/lib/db/schema.ts`; migración inicial generada con Drizzle en `drizzle/`; migrador `scripts/migrate.ts`.
 

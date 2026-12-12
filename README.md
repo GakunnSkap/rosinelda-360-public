@@ -1,3 +1,38 @@
+# Rosinelda 360 — versión local Tarea 005
+Solución de demostración comercial y promocional para Rosinelda, Ibarra. Cotización transaccional, POS táctil, operación administrativa y sitio gastronómico editorial. Información comercial seed ficticia; sin pagos reales ni facturación SRI.
+
+## Ejecutar localmente
+```bash
+pnpm install --frozen-lockfile
+pnpm db:migrate
+pnpm db:seed
+pnpm media:prepare
+pnpm media:apply
+pnpm dev
+```
+En esta máquina ya están migraciones, medios y demo preparados. `media:prepare` usa los IDs del inventario 001 y rutas de recursos existentes; no es una auditoría ni requiere volver a localizar fotografías. No modifica originales. En otra máquina hay que proporcionar ese inventario/recursos autorizados o usar URLs Blob aprobadas. Dirección local: http://127.0.0.1:3000.
+
+## Validación y producción local
+`pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`. Este último hace build y ejecuta Chromium contra next start, con BD de pruebas nueva y puerto 3103. Requiere Chromium disponible (`pnpm exec playwright install chromium` si hace falta). Vista manual de producción local:
+```bash
+pnpm build
+LOCAL_PRODUCTION_PREVIEW=1 TURSO_DATABASE_URL=file:.local/rosinelda.db pnpm start
+```
+Flag solo para loopback y nunca Vercel. Producción normal exige URL libsql:// de Turso y token; no existe fallback local silencioso. Cookies Secure normales; HTTP local de prueba es la excepción explícita.
+
+## Funcionamiento vigente
+Público: historia/hero/menú/búsqueda/categorías/destacados/promociones/contacto desde BD. POS: carrito fijo o panel móvil, revisión, cotización y confirmación de importe; discrepancia solicita aceptación antes de cobrar. Catálogo: variantes y recetas exactas, imágenes y estados. Inventario: insumos/lotes/caducidades/ingresos/salidas/historial. Administración: usuarios y reset protegido, promociones editables, IVA/datos institucionales y dashboard con series reales. Facturas con búsqueda/filtros, impresión y anulación confirmada.
+
+Sistema visual vigente de siete colores oficiales y Open Sans OFL local. Logo raster oficial, SVG pendiente. Fotografía auténtica optimizada a WebP; public/media ignorado hasta verificar publicación. Carga Blob validada y autorizada por admin/flag/token; deshabilitada por defecto. `pnpm media:upload` solo simula; ver DEPLOYMENT_BLOCKERS_005.md antes de cualquier ejecución real.
+
+## Entrega y garantías
+Ver docs/SUPERVISOR_REPORT_005.md, REQUIREMENTS_005.md, TEST_RESULTS_005.md y DATABASE.md. Se conservan historial e invariantes; modelos de quotes/request agregados a los existentes. No se implementó Zero Waste, despliegue o publicación.
+
+## Uso de IA
+Codex implementó las correcciones, las interfaces y las pruebas bajo dirección del usuario y supervisor; terminal, herramientas deterministas y Playwright para verificar. No se generaron fotos, se copiaron diseños de terceros ni se enviaron recursos a generadores externos. Fuentes consultadas: documentación oficial Next.js/Vercel Blob y Google Fonts. Stack anterior preservado y versiones fijadas; SDK @vercel/blob y Sharp añadidos para integración/validación de imágenes.
+
+---
+## Registro de fundamentos y acceso demo (histórico; funcionalidad actual arriba)
 # Rosinelda 360
 Fundamentos locales de una solución comercial y promocional para Rosinelda (Ibarra, desde 1988), VibeThon 2026. Tarea 003: monolito modular con datos **demostrativos**, sin despliegue ni repositorio remoto todavía. Requisitos comunicados por el supervisor tras verificar las bases; PDF original y Vibe Pack exacto pendientes.
 

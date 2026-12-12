@@ -55,3 +55,15 @@ P005: resolver acceso Vercel y Turso cuando sea necesario; GitHub ya autenticado
 - D017: registrar los dos fallos confirmados (imagen ausente y precio obsoleto en POS abierto) y carencias visuales/operativas; no corregirlos sin una fase posterior. Edición de múltiples variantes señalada como riesgo estático, no como prueba dinámica fallida.
 - D018: preservar fuente primaria pendiente del concurso y Vibe Pack como no verificados; no confundir pruebas libSQL locales con Turso/Vercel desplegados ni cobertura de casos con porcentaje instrumental.
 - D019: empaquetar por lista explícita de archivos, excluir secretos, BD, dependencias y recursos originales; verificar integridad y tamaño. Infraestructura de auditoría privada, sin cambios funcionales ni publicación.
+
+
+## Tarea 005 — decisiones ejecutadas (2026-12-12)
+- D020: autorización del supervisor para correcciones y rediseño; se mantiene monolito y servicios existentes. Nueva guía sustituye paleta anterior; siete colores/Open Sans y logo raster oficial mientras falta SVG.
+- D021: cotización DB ligada al actor, fingerprint completo y caducidad 15 min; verificación definitiva en write transaction, sin pago/factura/stock ante divergencia. Idempotencia también para respuesta de reconfirmación; no replay de commit ambiguo.
+- D022: variantes por ID exacto; recetas por variante, unidad base de insumos inmutable, históricos conservados y desactivación lógica.
+- D023: ciclo de usuarios con último admin protegido, sesiones revocadas y cambio obligatorio después de reset protegido por contraseña actual; navegación completa tras cambios de sesión para evitar árbol de autenticación obsoleto.
+- D024: tokens centrales, Open Sans OFL local y medios oficiales derivados WebP. Uso local; autorización de publicación pendiente, public/media ignorado por Git. Endpoint Blob exige admin, bandera y token; valida y recodifica archivos.
+- D025: POS con regiones de scroll independientes; revisión/pago en diálogo, carrito móvil y barra fija, acciones táctiles 44 px. Administración móvil sin acciones dependientes de tabla horizontal. Sin controles de Zero Waste ficticios.
+- D026: producción normal sigue exigiendo Turso. Solo vista local explícita permite file: con LOCAL_PRODUCTION_PREVIEW=1, ligada a loopback y bloqueada si VERCEL existe. No es fallback silencioso ni modo de despliegue.
+- D027: suite E2E de producción local con BD nueva por corrida; credenciales/BD/traces excluidos del paquete. Snapshots y pruebas previas conservados; nuevas pruebas cubren riesgos detectados y operación UI.
+- D028: no desplegar/publicar/subir a Blob en 005. Datos reales de contacto, SVG y derechos pendientes se registran; no se sustituyen con información inventada. Solo se ejecutó simulación de carga.

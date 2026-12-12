@@ -1,3 +1,24 @@
+# Guía visual vigente — Tarea 005
+Procedencia: nueva guía de organizadores comunicada y aprobada por supervisor en Tarea 005 (2026-12-12). Sustituye la paleta preliminar anterior.
+
+| Uso | Hex |
+|---|---|
+| Marrón principal / texto y estructura | #61340E |
+| Marrón claro / apoyo y bordes accesibles | #875C38 |
+| Beige / superficies y separación | #D9C090 |
+| Rojo / acciones | #BB1F34 |
+| Amarillo / énfasis | #FBD356 |
+| Celeste / información y estados | #7DCBE3 |
+| Blanco / base y contraste | #FFFFFF |
+
+Tipografía vigente: Open Sans variable local, alternativa autorizada. [Fuente Google Fonts](https://github.com/google/fonts/tree/main/ofl/opensans), licencia OFL incluida en public/fonts/OFL.txt. WOFF2 derivado del TTF oficial, sin dependencia de CDN. No se utilizan archivos Harrington/Myriad propietarios en la web.
+
+Logo: imagen circular oficial del inventario 001, sin redibujar; ajuste contain conserva proporción. Drive Rosinelda confirmado por organizador como Vibe Pack; SVG aún no suministrado. No se presenta un icono propio como SVG oficial. Fotografías y arte Mocaccino trazados en MEDIA_MANIFEST.json; publicación pendiente.
+
+Tokens y estados en src/app/globals.css; dirección y revisión del brief en DESIGN_005.md. Ratios principales en evidencia de tarea 005. El registro histórico siguiente documenta el manual antiguo, no la guía vigente.
+
+---
+## Registro histórico de identidad auditada en Tarea 001
 # Identidad visual
 Fuente: `/home/gakunn/Downloads/Rosinelda /DOCUMENTO BRANDING ROSINELDA ORIGINAL con mockups.pdf`, página 1, lectura completa por extracción y revisión visual; copia idéntica. Es una sola página vertical de 595,276 × 5548,68 puntos con seis secciones, no seis páginas. PDF de 2023 según metadatos; vigencia actual pendiente de confirmación.
 

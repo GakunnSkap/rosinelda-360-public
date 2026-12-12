@@ -32,3 +32,11 @@ Se reutilizaron 17 pruebas comerciales y 4 E2E aprobadas de 003 (mismos hashes),
 Hallazgos visuales: carrito móvil después de ~4635 px; recibo tablet mayor que viewport; tabla admin 582 px en contenedor 358 px; límites de contraste de bordes; navegación/identidad provisionales y estados no uniformes. Informe SUPERVISOR_REPORT_004.md, TEST_COVERAGE y CAPTURE_INDEX en paquete. Sin rediseño, correcciones funcionales, dependencias nuevas, despliegue o publicación. Se corrigieron exclusivamente esperas/selectores del arnés; observación intermitente de transición login documentada.
 
 Paquete de transferencia: /home/gakunn/Downloads/ROSINELDA_SUPERVISOR_004.zip, comprobado por CRC y hashes de miembros. Incluye esquema/migración, informes 003/004, DATABASE, PROGRESS, DECISIONS, pruebas/cobertura y capturas; sin BD, credenciales ni originales. Auxiliares locales privados en .audit/task-004/. Esperar al supervisor.
+
+
+## Tarea 005 — transformación funcional y visual (2026-12-12)
+Fases A–G implementadas con commits separados y H documentada. F01 corregido mediante cotización persistida/revalidación transaccional/reconfirmación; F02 con imágenes reales y fallback; F03 con variantes exactas. Editores operativos de catálogo/recetas/insumos/lotes/promociones/usuarios/facturas/configuración. Nueva guía de siete colores y Open Sans; Smart POS de altura limitada y panel móvil; público editorial; administración responsive y gráficos de BD.
+
+Ejecución final en ruta existente: instalación congelada, migraciones, seed y medios locales PASS; lint/typecheck/build PASS; 30 pruebas de servicios y 14 E2E PASS, cero omitidas/fallidas. Se preservan originales, datos existentes e historial, con backup privado previo a migraciones. 20 capturas nuevas de producción local y 24 derivados WebP de inventario existente; no se repitió auditoría multimedia ni las 43 capturas anteriores.
+
+Entregables: SUPERVISOR_REPORT_005.md, REQUIREMENTS_005.md, TEST_RESULTS_005.md, DEPLOYMENT_BLOCKERS_005.md y MEDIA_MANIFEST.json. ZIP ROSINELDA_SUPERVISOR_005.zip en Descargas, con CRC y hashes verificados. Sin despliegue/publicación/recursos remotos. Pendientes SVG oficial, derechos/publicación, contacto y validación remota/hardware. Esperar instrucciones.
