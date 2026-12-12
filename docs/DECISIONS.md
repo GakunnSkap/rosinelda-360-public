@@ -67,3 +67,9 @@ P005: resolver acceso Vercel y Turso cuando sea necesario; GitHub ya autenticado
 - D026: producción normal sigue exigiendo Turso. Solo vista local explícita permite file: con LOCAL_PRODUCTION_PREVIEW=1, ligada a loopback y bloqueada si VERCEL existe. No es fallback silencioso ni modo de despliegue.
 - D027: suite E2E de producción local con BD nueva por corrida; credenciales/BD/traces excluidos del paquete. Snapshots y pruebas previas conservados; nuevas pruebas cubren riesgos detectados y operación UI.
 - D028: no desplegar/publicar/subir a Blob en 005. Datos reales de contacto, SVG y derechos pendientes se registran; no se sustituyen con información inventada. Solo se ejecutó simulación de carga.
+
+## Tarea 006 — decisiones autorizadas
+- Director autoriza explícitamente solo recursos gratuitos: Turso demo/test, repo privado y Vercel público de evaluación. Mantener imágenes en 0 y sin operación comercial real en Hobby.
+- Demo pública restringe administración de identidades para que cuentas compartidas no impidan acceso del jurado; funciones completas siguen disponibles fuera del modo de evaluación. Rate limit en BD y sesiones 2h, sin reset público.
+- Inicialización remota solo CLI, URL dedicada coincidente y tablas vacías dentro de transacción; escrituras agrupadas, ningún bypass permanente de producción.
+- Sin autenticación Turso no crear BD ni declarar pruebas; vinculación GitHub bloqueada se separa del futuro deploy CLI. Ningún diseño nuevo o Zero Waste.

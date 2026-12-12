@@ -21,3 +21,5 @@ Recursos originales externos: `/home/gakunn/Downloads/Rosinelda ` (espacio final
 Next.js App Router, TypeScript estricto, pnpm, Tailwind, componentes accesibles propios, Lucide, Drizzle, @libsql/client, Zod, Vitest y Playwright. libSQL local para desarrollo/pruebas; Turso obligatorio en producción. Ver docs/DATABASE.md y docs/SUPERVISOR_REPORT_003.md.
 
 Documentos vigentes: REQUIREMENTS_005.md, TEST_RESULTS_005.md, DEPLOYMENT_BLOCKERS_005.md y MEDIA_MANIFEST.json. Sin publicación ni recursos remotos; SVG/contacto/derechos pendientes.
+
+Tarea 006 en avance parcial: recursos gratuitos explícitamente autorizados. Repo privado y Vercel Hobby/Blob vacío creados; sin deploy ni Turso autenticada aún. Demo pública protegida y scripts remotos preparados. Ver docs/SUPERVISOR_REPORT_006.md y DEPLOYMENT_BLOCKERS_006.md para estado vigente; no interpretar antecedentes 005 como prohibición de esta fase autorizada.

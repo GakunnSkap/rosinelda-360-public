@@ -96,3 +96,6 @@ Operaciones de administración, seed, sesiones y cobros usan el mismo helper tra
 
 ## Límites actuales
 La integridad entre estado de venta, pago aprobado y factura se garantiza por el servicio transaccional y sus pruebas; no se declara que acceso SQL arbitrario pueda preservar todas las invariantes. CHECK/FK/UNIQUE sí cubren integridad estructural y límites monetarios/stock. No se implementó contabilidad SRI, pagos reales, reglas de promociones automáticas, reservas, multiempresa ni Zero Waste. Interfaces avanzadas de variantes/recetas/insumos y políticas comerciales posteriores requieren dirección del supervisor.
+
+## Infraestructura 006
+Migración 0003_public_demo_limits: request_limits con id hash, window_start, hits, expires_at e índice de expiración; 22 tablas. Snapshot Drizzle coherente verificado con generación sin cambios. Límite por sujeto/ventana atómico; purga de expirados, sin almacenar IP sin hash. No hay nuevas entidades comerciales. Seed remoto agrupado en una transacción y limitado por inicializador CLI a una base dedicada vacía, sin seed en build o endpoints. Aplicación real de migraciones/Turso pendiente por autenticación.
