@@ -4,7 +4,7 @@
 - Separar requisitos oficiales, instrucciones del director y propuestas. No inventar requisitos, precios, stock ni datos comerciales. Citar archivo, página/sección y evidencia.
 - No modificar originales. Mantener recursos, documentos oficiales, tipografías y derivados en .audit/ o fuera del repositorio hasta verificar autorización de publicación.
 - No exponer secretos, tokens, datos personales o salidas de autenticación. Nunca versionar .env ni credenciales.
-- Tarea 003 autoriza desarrollo e instalación con el stack aprobado. No crear recursos remotos, desplegar ni publicar el repositorio todavía. Diseño solo provisional; Vibe Pack exacto pendiente.
+- Tarea 003 autoriza desarrollo e instalación con el stack aprobado. No crear recursos remotos, desplegar ni publicar el repositorio todavía. Tarea 005 autoriza correcciones y rediseño con la nueva guía. Paleta de siete colores y Open Sans aprobadas; Drive oficial confirmado como Pack, SVG aún pendiente.
 - Monolito modular Next.js/TypeScript estricto/pnpm/Tailwind/Lucide/Drizzle/libSQL/Zod/Vitest/Playwright. Turso obligatorio en producción, Vercel y Blob para fase remota autorizada.
 - Dinero y cantidades base en enteros. Precios, impuestos y permisos se validan en servidor. Cobro aprobado y anulación deben preservar atomicidad, snapshots e idempotencia. Probar concurrencia y rollback.
 - Seed únicamente demostrativo e idempotente, contraseñas hasheadas, sesiones HttpOnly. Sin datos personales, tarjetas reales ni APIs externas de datos.

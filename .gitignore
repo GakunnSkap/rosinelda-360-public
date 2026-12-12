@@ -28,3 +28,6 @@ __pycache__/
 *.tsbuildinfo
 playwright-report/
 test-results/
+# Official media: local derivatives only until publication rights confirmed
+public/media/
+!public/fonts/open-sans-variable.woff2

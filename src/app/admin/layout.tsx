@@ -1,3 +1,2 @@
-import Link from 'next/link';
-import { requirePageActor } from '@/lib/auth/session';
-export default async function AdminLayout({children}:{children:React.ReactNode}){const actor=await requirePageActor();return <div className="admin"><nav className="admin-nav no-print" aria-label="Administración">{actor.role==='admin'&&[['','Resumen'],['/catalogo','Catálogo'],['/inventario','Inventario'],['/promociones','Promociones'],['/usuarios','Usuarios']].map(([path,name])=><Link className="button secondary" key={path} href={'/admin'+path}>{name}</Link>)}<Link className="button secondary" href="/admin/facturas">Facturas</Link></nav>{children}</div>;}
+import {requirePageActor}from'@/lib/auth/session';import{AdminNavigation}from'@/components/navigation';
+export default async function AdminLayout({children}:{children:React.ReactNode}){const actor=await requirePageActor();return <div className="admin-shell"><div className="no-print"><AdminNavigation role={actor.role}/></div><div className="admin-content">{children}</div></div>;}

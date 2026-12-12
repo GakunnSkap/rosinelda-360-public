@@ -1,8 +1,3 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import './globals.css';
-import { currentActor } from '@/lib/auth/session';
-import { Navigation } from '@/components/navigation';
-export const metadata:Metadata={title:'Rosinelda 360',description:'Heladería, frutería y cafetería de Ibarra. Entorno demostrativo Rosinelda 360.'};
-export const dynamic='force-dynamic';
-export default async function Layout({children}:{children:React.ReactNode}) {const actor=await currentActor();return <html lang="es"><body><a className="skip" href="#contenido">Saltar al contenido</a><header><div className="header-inner"><Link className="brand" href="/">Rosinelda <small>360</small></Link><Navigation role={actor?.role}/></div></header><div className="demo">Entorno demostrativo · Precios, recetas, existencias y pagos de prueba</div><main id="contenido">{children}</main><footer>Rosinelda · Heladería, frutería y cafetería · Ibarra, desde 1988</footer></body></html>;}
+import type{Metadata}from'next';import Link from'next/link';import'./globals.css';import{currentActor}from'@/lib/auth/session';import{Navigation,Brand}from'@/components/navigation';
+export const metadata:Metadata={title:{default:'Rosinelda · Desde 1988',template:'%s | Rosinelda'},description:'Heladería, frutería y cafetería de Ibarra. Catálogo y operación de Rosinelda 360.'};export const dynamic='force-dynamic';
+export default async function Layout({children}:{children:React.ReactNode}){const actor=await currentActor();return <html lang="es"><body><a className="skip" href="#contenido">Saltar al contenido</a><header className="site-header"><div className="header-inner"><Brand/><Navigation role={actor?.role}/></div></header><div className="demo">Demostración · Precios, recetas, inventario y pagos de prueba</div><main id="contenido">{children}</main><footer className="site-footer"><div><Brand/><p>Heladería, frutería y cafetería.<br/>Ibarra, Ecuador. Desde 1988.</p></div><div><h2>Un momento Rosinelda</h2><Link href="/menu">Explorar el menú</Link><Link href="/#historia">Nuestra historia</Link><Link href="/#contacto">Contacto</Link></div><div><h2>Para el equipo</h2><Link href={actor?'/pos':'/login'}>{actor?'Punto de venta':'Ingresar al sistema'}</Link><small>Entorno de demostración.<br/>Los comprobantes no tienen validez tributaria.</small></div></footer></body></html>;}
