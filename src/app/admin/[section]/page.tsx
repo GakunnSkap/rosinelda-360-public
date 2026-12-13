@@ -1,3 +1,4 @@
+export async function generateMetadata({params}:{params:Promise<{section:string}>}){const {section}=await params;return{title:({catalogo:'Catálogo',inventario:'Inventario',promociones:'Promociones',usuarios:'Usuarios'} as Record<string,string>)[section]||'Administración'};}
 import {notFound} from 'next/navigation';
 import {requirePageActor} from '@/lib/auth/session';
 import {getDb,query} from '@/lib/db';import {catalog,stock} from '@/lib/services/catalog';
