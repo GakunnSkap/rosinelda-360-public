@@ -10,3 +10,6 @@
 3. Tokens de BD expiran a los 90 días; fechas exactas en turso-resources.json (sin valores secretos). Renovación mediante procedimiento privado antes del vencimiento.
 4. GitHub no expuso el plan de la cuenta en API; solo se usan funciones de repo privado incluidas en Free. Turso Starter sin sobrecostes y Vercel Hobby comprobados; sin contratación pagada. No usar Hobby para operación comercial real.
 5. Sin certificación WCAG completa, pruebas Safari/Firefox, impresora física o carga distribuida; ninguna se presenta como realizada. Rendimiento es una muestra inicial sin fotografías.
+
+## Tarea007 — actualización de alcance
+Autorización de medios RESUELTA expresamente por organizador/supervisor: proceder con manifiesto005 y derivados optimizados, sin esperar confirmación adicional. Mantener pendiente SVG si no suministrado y login connection GitHub–Vercel; despliegue CLI permitido. El estado anterior de flag0 es histórico. No se autorizan tipografías propietarias.

@@ -64,3 +64,6 @@ No se puede comprobar que ocho módulos sean obligatorios, que existan interacci
 
 ## Recomendación del ejecutor
 Solicitar al supervisor bases, rúbrica, reto y Vibe Pack originales (o enlaces oficiales) y registrar su versión. Construir luego una matriz de trazabilidad antes de proponer stack o alcance competitivo. Esta recomendación no es requisito oficial.
+
+## Actualización oficial Tarea007 — 2026-12-13
+Organizador por WhatsApp, comunicado expresamente por supervisor/director: autorizado publicar logo/fotos/videos Drive oficial en Vercel y YouTube para concurso; usar información de redes sociales y datos institucionales simulados claramente identificados. Menú lateral animado es interacción válida VibePack. Helado del día informa a administradores/trabajadores sobre preferencias y oportunidades. Fidelización y QR de turnos son opcionales; no se implementan. SVG pendiente, conservar logo raster oficial; Open Sans OFL, sin fuentes propietarias. Plazo oficial domingo13-dic-2026 23:59 Ecuador (UTC−5). ZeroWaste/promociones/indicadores aprobados según DESIGN_007.md; sin IA externa y conservando atomicidad/idempotencia/FEFO/permisos.
