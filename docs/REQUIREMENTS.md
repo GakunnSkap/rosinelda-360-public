@@ -1,3 +1,7 @@
+# Estado vigente — Tarea008
+Autorización del supervisor para cierre premium, recomendador acotado, QR imprimible, contacto verificable y SEO; sin cambios de arquitectura ni lógica comercial. El recomendador sustituye al constructor libre para preservar recetas/disponibilidad. Ver SUPERVISOR_REPORT_008.md, MATRIX_008.md y DEMO_WALKTHROUGH.md. Datos comerciales simulados; fuente institucional municipal enlazada. Plazo de objetivo18:50 Ecuador13-dic-2026.
+
+---
 # Estado vigente — Tarea007, 2026-12-13
 Zero Waste, promociones reales, recursos oficiales y menú lateral implementados y verificados. Ver MATRIX_007.md, TEST_RESULTS_007.md y SUPERVISOR_REPORT_007.md. Plazo oficial13-dic-2026 23:59 Ecuador. Autorización Drive resuelta en Tarea007; fidelización/QR opcionales, constructor fuera de esta fase.
 

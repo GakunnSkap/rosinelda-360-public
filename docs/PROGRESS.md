@@ -1,3 +1,7 @@
+# Estado vigente — Tarea008
+Autorización del supervisor para cierre premium, recomendador acotado, QR imprimible, contacto verificable y SEO; sin cambios de arquitectura ni lógica comercial. El recomendador sustituye al constructor libre para preservar recetas/disponibilidad. Ver SUPERVISOR_REPORT_008.md, MATRIX_008.md y DEMO_WALKTHROUGH.md. Datos comerciales simulados; fuente institucional municipal enlazada. Plazo de objetivo18:50 Ecuador13-dic-2026.
+
+---
 # Avance
 ## Tarea 001 — 2026-12-11
 Completado: estructura documental; inventario recursivo de 96 archivos con SHA-256; metadatos de imágenes y videos; 3 grupos de duplicados; listado del ZIP oficial; búsqueda recursiva de documentos externos; lectura completa y revisión visual del único manual distinto; cinco hojas de contacto revisadas; extracción de metadatos tipográficos; auditoría de herramientas y sesiones sin exponer secretos; registro de propuestas pendientes.

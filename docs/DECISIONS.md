@@ -1,3 +1,7 @@
+# Estado vigente — Tarea008
+Autorización del supervisor para cierre premium, recomendador acotado, QR imprimible, contacto verificable y SEO; sin cambios de arquitectura ni lógica comercial. El recomendador sustituye al constructor libre para preservar recetas/disponibilidad. Ver SUPERVISOR_REPORT_008.md, MATRIX_008.md y DEMO_WALKTHROUGH.md. Datos comerciales simulados; fuente institucional municipal enlazada. Plazo de objetivo18:50 Ecuador13-dic-2026.
+
+---
 # Decisiones vigentes — Tarea 003
 Fuente: supervisor externo, comunicación Tarea 003 (2026-12-11); bases verificadas por él, PDF no disponible localmente.
 
