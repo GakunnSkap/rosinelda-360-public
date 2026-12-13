@@ -99,3 +99,6 @@ La integridad entre estado de venta, pago aprobado y factura se garantiza por el
 
 ## Infraestructura 006
 Migración 0003_public_demo_limits: request_limits con id hash, window_start, hits, expires_at e índice de expiración; 22 tablas. Snapshot Drizzle coherente verificado con generación sin cambios. Límite por sujeto/ventana atómico; purga de expirados, sin almacenar IP sin hash. No hay nuevas entidades comerciales. Seed remoto agrupado en una transacción y limitado por inicializador CLI a una base dedicada vacía, sin seed en build o endpoints. Aplicación real de migraciones/Turso pendiente por autenticación.
+
+## Turso real — verificado 2026-12-13
+BD rosinelda-360-demo-006 y rosinelda-360-test-006, Starter gratuito/sobrecostes desactivados, aws-us-east-1, 64 MB máximo cada una. Migraciones 0000–0003 aplicadas e inicialización vacía controlada. Nueve casos remotos PASS en test; nueve comprobaciones desde URL production PASS. Lectura independiente encuentra factura1 void, un pago aprobado y otro rechazado, seis lotes restaurados a50000 unidades cada uno. Tokens DB90 días en variables sensitive, no se exportan sus valores; fechas en evidencia. Ninguna BD local se usa en Vercel y LOCAL_PRODUCTION_PREVIEW está ausente. Registros de validación permanecen, sin reset público.

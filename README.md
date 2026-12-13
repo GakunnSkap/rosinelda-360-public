@@ -1,4 +1,6 @@
 # Rosinelda 360
+
+**Demo funcional verificada:** https://rosinelda-360.vercel.app (Turso real, Vercel Hobby; evaluación sin pagos reales). Estado actual y evidencia: [informe 006](docs/SUPERVISOR_REPORT_006.md).
 Demo de evaluación VibeThon 2026: sitio público, catálogo, inventario, POS, pagos simulados, comprobantes internos, promociones, usuarios y dashboard desde BD. Precios, recetas, existencias y cuentas ficticios; sin pagos reales, datos personales ni validez tributaria. Zero Waste permanece fuera de alcance.
 
 ## Stack
@@ -55,3 +57,6 @@ La evidencia local 005 se reutiliza. Las nuevas pruebas se concentran en segurid
 
 ## Uso de IA
 Codex implementó y verificó código, interfaces, documentación e infraestructura bajo dirección del usuario y del supervisor. Herramientas: terminal, scripts deterministas, Vitest y Playwright; documentación oficial de Next.js, Turso, Vercel, GitHub y Google Fonts. No se generaron fotografías ni se enviaron originales a generadores. Se conserva el historial progresivo. No se declara conformidad definitiva del Vibe Pack: SVG oficial pendiente.
+
+## Estado de infraestructura 006
+Turso Starter gratuito con sobrecostes desactivados; BD demo/test separadas en aws-us-east-1. Nueve escenarios remotos y nueve verificaciones de producción aprobados. Blob vacío, autorización de imágenes pendiente; se muestran fallbacks. La conexión GitHub–Vercel aún requiere Login Connection; el deploy actual se hizo por CLI y los pushes no despliegan automáticamente. Para futuras iteraciones, completar la conexión oficial o usar `vercel deploy --prod` desde el proyecto vinculado, con las variables privadas existentes; no ejecutar seed/migraciones en build. Repo continúa privado.

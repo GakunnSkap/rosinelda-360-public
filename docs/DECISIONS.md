@@ -73,3 +73,10 @@ P005: resolver acceso Vercel y Turso cuando sea necesario; GitHub ya autenticado
 - Demo pública restringe administración de identidades para que cuentas compartidas no impidan acceso del jurado; funciones completas siguen disponibles fuera del modo de evaluación. Rate limit en BD y sesiones 2h, sin reset público.
 - Inicialización remota solo CLI, URL dedicada coincidente y tablas vacías dentro de transacción; escrituras agrupadas, ningún bypass permanente de producción.
 - Sin autenticación Turso no crear BD ni declarar pruebas; vinculación GitHub bloqueada se separa del futuro deploy CLI. Ningún diseño nuevo o Zero Waste.
+
+## Tarea 006 — resolución de autenticación y despliegue (2026-12-13)
+- Director completó login oficial mediante token, entrada oculta en su terminal. No cambian autorizaciones: solo gratuito y sin fotografías.
+- Turso denomina Starter al nivel gratuito; se verifica junto con Overages disabled y cuotas antes de crear dos BD de 64 MB. Región vigente aws-us-east-1 reemplaza iad rechazado.
+- Desplegar por CLI permite validar aplicación/Turso independientemente del Login Connection GitHub pendiente. No declarar Git integrado ni auto-deploy; no ampliar permisos del proveedor por otros medios.
+- Venta controlada normal en demo pública con anulación y evidencia persistida; pruebas con cambios de fixture/concurrencia solo en BD test. No resetear ni borrar historia.
+- Mantener Blob vacío/flag0 y registrar limitación de fallbacks/contraste de footer; no iniciar rediseño. Medición inicial sin optimización extensa.

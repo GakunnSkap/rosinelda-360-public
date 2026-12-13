@@ -1,6 +1,12 @@
-# Bloqueos 006
-- Turso CLI no autenticada. Usuario informó error en URL de callback. Acción oficial alternativa solicitada: `/tmp/rosinelda006-tools/turso auth login --headless` en su propia terminal; ninguna credencial por chat. Falta verificar Free/cuota antes de crear BD.
-- Vercel rechaza GitHub por falta de login connection. Usuario no pudo completarla; se solicitó texto de error sin secretos. Sitio oficial: https://vercel.com/account/authentication . El despliegue por CLI es independiente una vez disponible Turso.
-- Sin BD remota todavía: no hay producción funcional, pruebas remotas, capturas ni medición de rendimiento. No desplegar una aplicación rota ni habilitar fallback local.
-- Publicación de recursos oficiales no autorizada: flag 0, Blob vacío, fallbacks previstos. SVG/contacto institucional pendientes.
-- GitHub no expuso el plan de la cuenta por API; solo se usaron funciones de repositorio privado incluidas en Free, sin contratar pago. Vercel sí confirma Hobby. Turso plan aún no comprobable.
+# Bloqueos y pendientes 006 — 2026-12-13
+## Resueltos
+- Turso autenticado oficialmente con token introducido por el director en su terminal; ningún valor compartido en chat.
+- Starter gratuito confirmado, Overages disabled. BD demo/test creadas en aws-us-east-1, migradas e inicializadas con guardas intactas; 9 pruebas remotas PASS.
+- Demo desplegada y comprobada: https://rosinelda-360.vercel.app . 9 verificaciones de producción PASS; lectura independiente de Turso, sin preview/fallback local. Capturas y rendimiento registrados.
+
+## Pendientes
+1. Login Connection GitHub en Vercel. git connect responde 400 y solicita añadirla en https://vercel.com/account/authentication . Si pide permisos, seleccionar solo rosinelda-360. Repo privado y deploy CLI operativos; push automático a Vercel aún no funciona. El director informó dificultad para completar esta conexión; falta conocer/resolver el error de su flujo oficial.
+2. Publicación de recursos oficiales no autorizada: flag 0, Blob vacío; fallbacks reales verificados. SVG y datos institucionales pendientes. Fallback textual del footer presenta contraste deficiente; registrado para fase visual, sin rediseño.
+3. Tokens de BD expiran a los 90 días; fechas exactas en turso-resources.json (sin valores secretos). Renovación mediante procedimiento privado antes del vencimiento.
+4. GitHub no expuso el plan de la cuenta en API; solo se usan funciones de repo privado incluidas en Free. Turso Starter sin sobrecostes y Vercel Hobby comprobados; sin contratación pagada. No usar Hobby para operación comercial real.
+5. Sin certificación WCAG completa, pruebas Safari/Firefox, impresora física o carga distribuida; ninguna se presenta como realizada. Rendimiento es una muestra inicial sin fotografías.

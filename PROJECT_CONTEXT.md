@@ -23,3 +23,5 @@ Next.js App Router, TypeScript estricto, pnpm, Tailwind, componentes accesibles 
 Documentos vigentes: REQUIREMENTS_005.md, TEST_RESULTS_005.md, DEPLOYMENT_BLOCKERS_005.md y MEDIA_MANIFEST.json. Sin publicación ni recursos remotos; SVG/contacto/derechos pendientes.
 
 Tarea 006 en avance parcial: recursos gratuitos explícitamente autorizados. Repo privado y Vercel Hobby/Blob vacío creados; sin deploy ni Turso autenticada aún. Demo pública protegida y scripts remotos preparados. Ver docs/SUPERVISOR_REPORT_006.md y DEPLOYMENT_BLOCKERS_006.md para estado vigente; no interpretar antecedentes 005 como prohibición de esta fase autorizada.
+
+Estado vigente 2026-12-13: demo funcional https://rosinelda-360.vercel.app con Turso real. BD demo/test migradas/inicializadas; 9 escenarios remotos y 9 verificaciones production PASS, 10 capturas. Planes gratuitos, sin sobrecostes, Blob vacío/medios sin autorización. Repo privado publicado con historial. Pendiente Login Connection GitHub–Vercel para auto-deploy; deploy actual por CLI. Informe006 actualizado reemplaza estado parcial anterior. No Zero Waste/rediseño ni fotos publicadas.

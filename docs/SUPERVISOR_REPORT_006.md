@@ -1,47 +1,87 @@
-# SUPERVISOR REPORT 006 — Infraestructura y primer despliegue
-Fecha: 2026-12-12, America/Guayaquil.
+# SUPERVISOR REPORT 006 — Primer despliegue funcional
+Actualización: 2026-12-13, America/Guayaquil. Sustituye el estado parcial del 12 de diciembre.
 
-**Estado: PARCIAL; producción funcional todavía no disponible.** Autorización explícita del director recibida para recursos gratuitos y despliegue público de evaluación. El paso pendiente es autenticación de Turso. No se declara una URL funcional, conexión remota ni pruebas de producción que no se hayan realizado.
+**Aplicación funcional con Turso real:** https://rosinelda-360.vercel.app . Despliegue Vercel production READY, validado desde Chromium sin login de Vercel. No es operación comercial real: datos, pagos y comprobantes de demostración. No se implementó Zero Waste ni se rediseñó la aplicación.
 
-## A. Preparación
-Se reutilizó DEPLOYMENT_BLOCKERS_005.md y la documentación del proyecto; no se repitió la auditoría visual. GitHub y Vercel autenticados y verificados con red autorizada. CLI oficiales Turso 1.0.34 y Vercel 69.1.0 instaladas en /tmp, sin cambiar perfiles. Vercel confirma Hobby. Turso aún no autentica: el usuario informó error en el enlace de retorno. Se solicitó el mecanismo oficial alternativo `turso auth login --headless` en su terminal, sin secretos por chat.
+## Matriz de entrega
+| Apartado | Estado | Evidencia |
+|---|---|---|
+| A. Autenticación GitHub/Turso/Vercel | Cumplido | CLI autenticadas; Turso resuelto con config set token por el director en su terminal, sin valor en chat/historial. |
+| B. BD dedicadas, migración e inicialización controlada | Cumplido | turso-resources.json; migraciones 0000–0003, 22 tablas; BD demo y test aisladas. |
+| B. Transacciones, reconfirmación, concurrencia, idempotencia, stock, anulación y roles | Cumplido | remote-tests.json: 9 escenarios PASS en BD test separada. |
+| C. Repositorio dedicado privado e historial | Cumplido | https://github.com/GakunnSkap/rosinelda-360 ; commits y escaneo de todos los blobs históricos. |
+| D. Despliegue HTTPS real, variables privadas, sin fallback local | Cumplido | production-tests.json y runtime-verification.json; cinco Secrets, LOCAL_PRODUCTION_PREVIEW ausente. |
+| D. Vinculación automática GitHub–Vercel | Parcial | Vercel rechaza git connect (400): falta Login Connection GitHub. Desplegado por CLI; repo y commits existen, pushes no despliegan automáticamente. |
+| E. Blob y publicación de fotografías | Parcial / bloqueado visual | Store vacío, flag 0; fallbacks comprobados en catálogo/POS/hero/historia/logo. No se autorizó ni subió ninguna fotografía. |
+| F. Protección de cuentas demo | Cumplido con límites | Seis nuevas pruebas locales; producción deniega edición/creación/reset de identidades, roles y CSRF verificados. Sin prueba de carga/abuso distribuido. |
+| G. Venta, rechazo, factura, inventario, dashboard, recarga y otra sesión | Cumplido | 9 comprobaciones de producción PASS, lectura independiente de Turso, 10 capturas reales. |
+| G. Rendimiento inicial | Cumplido como muestra inicial | Una navegación Chromium desktop sin throttling; no es Lighthouse ni benchmark de carga. |
+| H. Informe, commits, ZIP sanitizado | Cumplido | Paquete con documentos, URLs, evidencia, capturas y hashes. |
 
-## B. Turso — pendiente
-No se creó ninguna BD por falta de autenticación; no hay migración/seed remoto ni persistencia/transacciones remotas verificadas. Preparados un destino demo y otro test separados, Free y límite 64 MB, sujetos a verificar plan/cuota antes de crearlos. Script CLI de inicialización exige URL dedicada explícita coincidente y tablas vacías comprobadas dentro de la transacción. El seed normal sigue cerrado en producción y remoto. No existe endpoint de reset ni seed de build. Se agrupan las escrituras para evitar exceder el plazo de transacción remota; conserva idempotencia local comprobada. Tokens deben expirar y permanecer privados.
+## A. Autorización y planes
+Director autorizó expresamente bases demo/test, repositorio privado y despliegue público, solo gratuitos. Se reutilizó DEPLOYMENT_BLOCKERS_005.md; no se repitieron auditorías visuales locales ni recursos originales. GitHub y Vercel tenían sesión; Turso se autenticó mediante el mecanismo oficial, con entrada oculta del token por el director y sin imprimirlo. CLI Turso 1.0.34 / Vercel 69.1.0 en /tmp.
 
-Preparado `scripts/verify-remote.ts`, **todavía no ejecutado contra Turso**: transacción/rollback, persistencia con otro cliente, cotización 503→575/reconfirmación, cobro repetido concurrente, numeración concurrente, pago rechazado, stock insuficiente, restauración exacta/anulación concurrente y roles. Rechaza URLs fuera de la BD dedicada test y exige coincidencia explícita; no borra producción.
+Turso informa **Plan: starter**, el nivel gratuito, **Overages disabled**. Cuotas: 100 BD, 5 GB, 500M filas leídas, 10M escritas y 3 GB sync. Solo se crearon dos BD limitadas a 64 MB cada una. Vercel confirma **Hobby**, construcción basic de dos cores; Blob incluido y vacío. No se contrató pago ni se habilitaron sobrecostes. GitHub no expuso el plan de la cuenta mediante API; únicamente se usó repositorio privado incluido en Free, sin servicios pagados. Hobby se limita a esta demo de evaluación no comercial.
 
-## C. GitHub — repositorio privado creado
-Repositorio verificado: https://github.com/GakunnSkap/rosinelda-360 . Rama master, historial progresivo conservado. No se cambió su visibilidad a público. Escaneo de todos los blobs históricos por patrones de credenciales, claves y JWT: sin hallazgos; sin DB, fotografías originales ni fuentes propietarias. Es comprobación por patrones, no garantía matemática. Open Sans está bajo OFL. README actualizado con stack, ERD, instalación, cuentas ficticias públicas, límites y uso de IA; no contiene credenciales privadas. Sin funciones pagadas contratadas; la API de GitHub no expuso el plan de la cuenta.
+## B. Turso real y garantías
+Bases `rosinelda-360-demo-006` y `rosinelda-360-test-006`, región **aws-us-east-1** (Virginia, próxima a Vercel iad1). El identificador antiguo iad fue rechazado sin crear recursos; se consultó y usó la región válida. Se aplicaron las cuatro migraciones e inicializó una sola vez cada BD vacía, con datos ficticios existentes. No se importó la BD local ni datos personales.
 
-## D. Vercel — proyecto preparado, sin despliegue funcional
-Proyecto `rosinelda-360`, equipo `gabriel-vallejo`, **Hobby**, región iad1. CLI local vinculada al proyecto. La conexión automática al repo fue rechazada con «add a Login Connection to your GitHub account first (400)»; el usuario informó que no puede completarla. Se solicitó únicamente el texto del error por el mecanismo oficial, sin secretos. El futuro primer deploy puede hacerse por CLI mientras esa integración permanece pendiente.
+El seed normal sigue prohibido en producción/remoto. Inicializador CLI exige destino dedicado explícito/coincidente y comprueba vacío **dentro de la transacción**. Escrituras agrupadas en batch; no se debilitan guardas, no hay seed/migración en build, endpoint de reset ni reposición pública. Tokens de BD con caducidad 90 días; fechas en turso-resources.json, valores privados excluidos.
 
-Variables de production verificadas como **sensitive**: EVALUATION_DEMO_MODE, MEDIA_PUBLICATION_AUTHORIZED y BLOB_READ_WRITE_TOKEN. Valores establecidos: modo de evaluación habilitado y publicación de imágenes deshabilitada. No se configuró LOCAL_PRODUCTION_PREVIEW ni tokens/URL Turso aún. Configuración de build sin migración/seed. Se mantiene la exigencia de libsql:// y token en producción; VERCEL impide el preview local. Build optimizado y TypeScript correctos. Cookies Secure y comportamiento real HTTPS todavía no verificados porque no existe deploy.
+Pruebas ejecutadas **solo en la BD test**:
+1. Escritura transaccional y rollback controlado.
+2. Persistencia entre clientes independientes.
+3. Cotización 503→575 centavos: reconfirmación sin efectos comerciales y vuelto 425 al aceptar efectivo 1000.
+4. Cobro duplicado concurrente: misma factura y un solo descuento de stock.
+5. Numeración concurrente: dos números únicos.
+6. Pago rechazado persistido, sin factura/consumo.
+7. Stock insuficiente rechazado sin inventario negativo.
+8. Anulación concurrente: restauración exacta una sola vez.
+9. Roles del cajero y autenticación/sesiones remotas.
 
-## E. Blob y bloqueo visual
-Almacén `rosinelda-360-media` creado y conectado a production, iad1, **0 bytes / 0 archivos**, incluido en Hobby. Token protegido como sensitive; no se subió ninguna fotografía, original ni derivado. MEDIA_PUBLICATION_AUTHORIZED permanece 0. Carga también bloqueada en la demo pública. ProductImage conserva fallback; se añadió fallback textual de marca si falta el logo, sin inventar un logo oficial. Catálogo/POS/hero/historia/logo deben validarse desde la URL real con fallbacks cuando Turso permita desplegar. Derechos y SVG oficial siguen pendientes.
+**9/9 PASS.** Ninguna prueba destructiva se ejecutó sobre la BD demo publicada; el recorrido público solo creó registros simulados y anuló su factura de forma normal, sin borrar evidencia.
 
-## F. Protección de evaluación
-EVALUATION_DEMO_MODE=1 no permite crear usuarios, cambiar roles/cuentas, resetear contraseñas ni cambiar la propia contraseña desde accesos públicos compartidos; mantiene esas funciones en el entorno normal. Protecciones en API y servicios de identidad. Así un evaluador no puede bloquear al jurado apropiándose de las cuentas. Sesiones de demo de dos horas, tokens aleatorios guardados como hash, permisos de backend y origen/CSRF preservados. No hay reset público.
+## C. GitHub y publicación
+Repositorio privado: https://github.com/GakunnSkap/rosinelda-360 . Rama master; historial progresivo conservado y nuevos commits de infraestructura/evidencia. Escaneo de todos los blobs históricos por patrones de JWT, claves privadas, tokens y archivos prohibidos: sin hallazgos. No contiene bases, fotografías originales ni tipografías propietarias. Open Sans incluida bajo OFL. Un escaneo por patrones no equivale a prueba matemática de ausencia de secretos.
 
-Migración 0003 añade request_limits (22 tablas): límites durables/atómicos de login por red y de mutaciones/cotizaciones por sesión. Solo se guarda hash del sujeto; en Vercel se usa x-forwarded-for sobrescrito por la plataforma. Fallos de login demo se separan por red para que un tercero no bloquee globalmente la cuenta del jurado. Ventanas expiradas se purgan. Cliente y referencia de transferencia se anonimizan en servidor. No hay pagos reales ni seed con datos personales. Las cuentas y BD son compartidas: pueden alterarse precios/stock ficticios y consumir cuota; no es infraestructura comercial ni protección absoluta contra abuso distribuido.
+README actualizado con stack, ERD, instalación, cuentas demo públicas, uso de IA y límites. La contraseña de demo documentada es deliberadamente pública, ficticia e inmutable en el modo de evaluación; no es una credencial privada de infraestructura. No se cambió la visibilidad del repositorio a público. No se enviaron recursos originales a servicios de generación.
 
-## G. Resultados reales
-- Suite de servicios/integración: **36/36 aprobadas**, incluidas seis nuevas de seguridad. Tras fijar la bandera definitiva se repitieron únicamente las seis afectadas: **6/6**.
-- Lint y TypeScript: correctos. Build Next.js optimizado: correcto, rutas dinámicas.
-- Drizzle: 22 tablas y snapshot coherente; generación confirma «No schema changes».
-- Se reutilizan las 14 E2E y 20 capturas de la tarea 005 como antecedentes locales; **no** se presentan como producción ni se repitieron.
-- Pruebas Turso remotas: **no ejecutadas**. Venta desde URL de producción/pago/factura/stock/dashboard/recarga/otra sesión/rechazo/anulación: **no verificados**.
-- Capturas principales de producción: **0**, porque aún no existe URL desplegada. Rendimiento público remoto: **no medido**.
+## D. Vercel
+Proyecto `rosinelda-360`, cuenta/equipo `gabriel-vallejo`, región **iad1**. Deploy **production READY**, URL pública verificada https://rosinelda-360.vercel.app . Build remoto correcto; paquete inspeccionado antes de subir: 108 archivos, sin secretos/DB/dependencias/medios originales. Se excluyeron .audit, .local, .env privados y public/media.
 
-Preparado `scripts/verify-production.ts` con guardas de URL explícita: recorrido UI de venta, comprobación HTTP de cookies/roles/CSRF y cuentas demo, snapshots de stock/dashboard antes/después, rechazo, anulación y lectura en otra sesión. Capturas WebP y primera navegación Chromium desktop sin throttling; todavía no ejecutado. No simula resultados.
+Cinco variables production verificadas por metadatos como **sensitive**: TURSO_DATABASE_URL, TURSO_AUTH_TOKEN, EVALUATION_DEMO_MODE, MEDIA_PUBLICATION_AUTHORIZED, BLOB_READ_WRITE_TOKEN. Sus valores no se exportan. Modo de evaluación habilitado, publicación de recursos deshabilitada. **LOCAL_PRODUCTION_PREVIEW ausente**; producción exige libsql:// y token y rechaza ese preview bajo VERCEL. Lectura por un cliente independiente encontró en Turso la misma factura y pagos del navegador, descartando dependencia de una BD local para ese recorrido.
 
-## H. Bloqueos y próximos pasos
-1. Completar Turso CLI por login oficial alternativo. Verificar Free/cuota, crear BD demo/test, migrar e inicializar una vez; probar únicamente en test los escenarios de concurrencia/stock.
-2. Configurar Turso URL/token como production Secrets y desplegar por CLI. Comprobar desde URL HTTPS todos los puntos de G; medir navegación inicial y capturas.
-3. Resolver login connection GitHub–Vercel; continuar con repo privado hasta autorizar cambio de visibilidad. No conceder acceso a otros repositorios innecesarios.
-4. Mantener imágenes deshabilitadas hasta autorización explícita; SVG y contacto institucional siguen pendientes. Hobby no permite operación comercial real: la presente autorización y preparación se limitan a evaluación simulada.
-5. No se implementó Zero Waste ni se rediseñó la aplicación. No se contrató plan pagado ni se presentaron resultados remotos ficticios.
+Cookies comprobadas en HTTPS: **Secure, HttpOnly, SameSite=Lax**. Rutas públicas, acceso autenticado, permisos de cajero y origen/CSRF comprobados. Catálogo, inventario, promociones, usuarios, configuración y facturas abren en el contexto correspondiente.
 
-Evidencia sanitizada en ZIP: metadatos de recursos, escaneo del historial, resumen de pruebas y commits. Se excluyen secretos/variables con valores privados, DB, dependencias, archivos de autenticación y medios originales. No se incluyen capturas locales como si fueran de producción.
+**Integración Git pendiente:** `vercel git connect` sigue rechazado por falta de Login Connection GitHub (400). El usuario debe resolverla en https://vercel.com/account/authentication y, si corresponde, autorizar solo rosinelda-360. No se ampliaron permisos a otros repositorios. El despliegue CLI funciona; los futuros pushes todavía no generan despliegues automáticos. La URL específica de deployment puede tener protección Vercel; el alias de producción anterior se comprobó sin esa autenticación.
+
+## E. Blob y estado visual real
+Store `rosinelda-360-media`, iad1, **0 archivos / 0 bytes**, vinculado a production. Token Secret, MEDIA_PUBLICATION_AUTHORIZED=0 y upload bloqueado también por el modo demo. No se subieron fotografías originales ni derivados. No se habilitó autorización por inferencia.
+
+Catálogo/POS usan placeholders con nombre e icono. Hero/historia muestran sus fallbacks y la cabecera usa texto de marca cuando falta el logo. Esto permite operación real mientras se resuelven derechos; **no representa la presentación fotográfica final de 005**. Capturas inspeccionadas: POS tablet y catálogo móvil legibles. Limitación visible: fallback textual del footer tiene contraste deficiente sobre su fondo; se registra, no se inicia rediseño. SVG oficial, dirección, teléfono y horarios siguen pendientes.
+
+## F. Seguridad de la demo
+EVALUATION_DEMO_MODE=1 bloquea creación/alteración de usuarios, roles, cambio propio y reset de contraseñas: el jurado no puede perder acceso por cambios de otro evaluador. Comprobado en API/servicios y desde producción. Funciones de identidades permanecen disponibles en el entorno normal; no se eliminaron.
+
+Sesiones demo de dos horas, tokens aleatorios hasheados en BD, roles en backend, validación Zod/origen y consultas parametrizadas preservados. request_limits añade límite durable/atómico de login por red y de mutaciones/cotizaciones por sesión; sujetos hasheados, sin IP sin hash. Fallos por red evitan bloqueo global de la cuenta compartida del jurado. Límites/expiración validados en pruebas locales, no mediante carga masiva en la demo. Cliente y referencia de transferencia se anonimizan en servidor. Sin pagos reales, reset público o datos personales.
+
+Las cuentas y datos son compartidos: pueden modificarse precios/stock ficticios y consumirse cuotas. No se declara protección absoluta frente a abuso distribuido ni idoneidad comercial. Cuenta demo e infraestructura tienen credenciales separadas; la cuenta pública no puede leer las variables privadas.
+
+## G. Producción y rendimiento
+Recorrido completo desde la URL pública: pedido mediante UI → cotización → pago efectivo simulado → **factura INT-000001** → descuento de ingredientes → incremento del dashboard. Factura persistió al recargar y leerla en otra sesión de administrador. Pago de tarjeta rechazado registrado sin consumo/factura. Anulación motivada desde UI restauró exactamente stock y dashboard.
+
+Comprobación independiente directa en Turso: factura número 1 en estado void, un intento aprobado y otro rechazado; los seis lotes iniciales volvieron a 50000 unidades base cada uno. Se conservan los movimientos y registros de la validación. **9/9 comprobaciones de producción PASS**.
+
+Primera navegación pública Chromium desktop 1440×900, perfil nuevo, sin throttling:
+- TTFB: **87 ms**.
+- FCP/LCP observado: **1,384 s**.
+- DOMContentLoaded: **1,376 s**; load: **2,099 s**.
+- Documento de navegación: 6106 bytes transferidos (no es suma de todos los recursos).
+Una sola muestra desde este entorno, con fallbacks sin fotografías; no comparar como carga comercial, Lighthouse ni rendimiento móvil real. No se inició optimización extensa.
+
+Se incluyen **10 capturas WebP reales de producción**: inicio y menú desktop, menú/login móvil 390×844, POS vacío/con productos/pago/factura tablet 1024×768, dashboard y factura anulada desktop. Capturas fullPage pueden superar el alto de viewport. Antecedentes 005: 30 servicios y 14 E2E locales, reutilizados sin presentarlos como producción. Suite de servicios 006: **36/36**, incluidas seis nuevas; las seis afectadas se verificaron con bandera definitiva. Lint/tipos/build correctos; no se repitió auditoría visual local ni suite E2E local completa sin motivo.
+
+## H. Entrega y próximos pasos
+ZIP pequeño con informe, URLs verificadas, resultados remotos/producción, capturas, planes/bloqueos y hashes. Sin secretos, DB, archivos de autenticación, originales o dependencias. Fechas de expiración solo metadatos. Proyecto y documentación actualizados con commits; no se declara finalizado el enlace Git automático.
+
+Pendientes concretos: (1) completar Login Connection GitHub–Vercel y vincular el repo; (2) autorización explícita de medios antes de activar el flag/subir el manifiesto; (3) SVG/contacto oficial; (4) renovar tokens antes de sus fechas registradas. No publicar repo a público, ampliar planes, rediseñar o implementar fases futuras sin instrucciones. Esperar al supervisor.
