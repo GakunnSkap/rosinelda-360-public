@@ -1,6 +1,11 @@
 {
   "source": "Inventario Tarea 001; selección Tarea 005, sin nueva auditoría",
-  "publicationAuthorization": "pending",
+  "publicationAuthorization": {
+    "status": "authorized",
+    "date": "2026-12-13",
+    "source": "Task007, director/supervisor relays organizer WhatsApp confirmation",
+    "scope": "official Drive logo/photos/videos for contest, Vercel/YouTube; no proprietary fonts"
+  },
   "originalsUnmodified": true,
   "videos": "Inventario existente: reservados; no usados ni descargados para esta fase",
   "media": [
@@ -16,9 +21,18 @@
       "bytes": 30646,
       "sha256": "67820552bd9eda799b4acece0e2654972484550728f9e6b4eaae10474fd41834",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-01-67820552bd9e-h8EBHPKAIQLYGiPVWF3YDMSm6yvbwF.webp"
     },
     {
       "id": "producto-02",
@@ -32,9 +46,18 @@
       "bytes": 31550,
       "sha256": "8c11e3706ba054e592c089e6c5d0ef91737eb8003ae152efaaea48232457184b",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-02-8c11e3706ba0-luWcCNxDeUDKFZnNRkr9tiFIkDs7X1.webp"
     },
     {
       "id": "producto-03",
@@ -48,9 +71,18 @@
       "bytes": 27916,
       "sha256": "e7c40490c73ff6de859f7ff4a5cf33c5091d6acd8462a4041a4ab1772b80b81d",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-03-e7c40490c73f-7rzEn3W7fghJ9hMieFVFMW8xE1HjzJ.webp"
     },
     {
       "id": "producto-04",
@@ -64,9 +96,18 @@
       "bytes": 29612,
       "sha256": "b7432f1d70c8a7ad3ae59217daa85b35e951fce879fd993478e006a48cff27ed",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-04-b7432f1d70c8-sBeZyoazw73mddkSPlJCGpThmcj0pj.webp"
     },
     {
       "id": "producto-05",
@@ -80,9 +121,18 @@
       "bytes": 27630,
       "sha256": "f7956de8a3b8ea8651316add9ec23b6f93fafa0c5a858dc7957de973ad2a2d43",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-05-f7956de8a3b8-s5vkMGEkRnAhIMm9OyHUgkFJapYVN1.webp"
     },
     {
       "id": "producto-06",
@@ -96,9 +146,18 @@
       "bytes": 27966,
       "sha256": "dedcf99fe9cb471fe0fa4705b5e551a2deb4d516f08db6d4b2de5a16ca48e6c5",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-06-dedcf99fe9cb-ulsEIkTUBlMQKGPJGX4WKINzXTVUlq.webp"
     },
     {
       "id": "producto-07",
@@ -112,9 +171,18 @@
       "bytes": 28482,
       "sha256": "edf6024334f004863c8f6ab105dacbbc31f7239a0fdde7dc9fccc8a4604a33ce",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-07-edf6024334f0-T2IcTj9gaLe1N9GDBTF5wSEhsP7fTr.webp"
     },
     {
       "id": "producto-08",
@@ -128,9 +196,18 @@
       "bytes": 28616,
       "sha256": "98bf42691b10dd4ab0945ffc981dbcd6b8467f426d83e70eaa0ac688f8411edf",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-08-98bf42691b10-qj1uuG3HnwWxSssLLzHshQVHWkjXQI.webp"
     },
     {
       "id": "producto-09",
@@ -144,9 +221,18 @@
       "bytes": 43160,
       "sha256": "cce7bea6910e8ed5a43a4a8e0595263ae39ac78d697e8a1073e6e5e01e6323c1",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-09-cce7bea6910e-85Fsm7vpib0i68gIjmpk2RGwdLsyCm.webp"
     },
     {
       "id": "producto-10",
@@ -160,9 +246,18 @@
       "bytes": 26010,
       "sha256": "511b280bf297b7761baed720e4d730e200e2cb923c500631dae116d4fb153d2e",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-10-511b280bf297-hcFh4WNm0ZcA10LVsCkMV5hNK9bDL7.webp"
     },
     {
       "id": "producto-11",
@@ -176,9 +271,18 @@
       "bytes": 31590,
       "sha256": "498972f1585f69bd142eb1ea0d357c70061ddc2feb7d0b0bcae18e66dee68279",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-11-498972f1585f-Tu6rLkX5m6zf1cTa4zKvypxmo3cHXZ.webp"
     },
     {
       "id": "producto-12",
@@ -192,9 +296,18 @@
       "bytes": 28306,
       "sha256": "61d7cea1c257b940a7e1fa88be49461681de903a220d7e230e97be5940a81c8a",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-12-61d7cea1c257-KEH2FMYteYPqsKPQJwja19yF1fzyF8.webp"
     },
     {
       "id": "producto-13",
@@ -208,9 +321,18 @@
       "bytes": 30464,
       "sha256": "eabdb0d9d3295e6d5ad7a2376db6df2235d1ef643099ad8b5d9b66bc4b8358bc",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-13-eabdb0d9d329-NQKp9eRylAg0NOK7pjS7ic3T5icFjv.webp"
     },
     {
       "id": "producto-14",
@@ -224,9 +346,18 @@
       "bytes": 26648,
       "sha256": "d5e3bfdf416f3439cb64a7d4f37140b9a0d67632a518fad86828a201afe93aa7",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-14-d5e3bfdf416f-eEbacKtvu4tiSLF0pHfCI5LSWuuJPM.webp"
     },
     {
       "id": "producto-15",
@@ -240,9 +371,18 @@
       "bytes": 35666,
       "sha256": "66c0513a385ee739da3396db9808a5b5888efc1ec680e88ccf42258e98aeb355",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-15-66c0513a385e-zvXrxEHsHyYk99W9uhwExozmLoljVZ.webp"
     },
     {
       "id": "producto-16",
@@ -256,9 +396,18 @@
       "bytes": 46180,
       "sha256": "4c3f1f3a1d0c816bfdb89cd0ff8e6e0ce3e12ec6610eb2bbcb5ee480b9d335d1",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-16-4c3f1f3a1d0c-N2WvQKTh7EqIlvj1R2sTebOFOVs0wP.webp"
     },
     {
       "id": "producto-17",
@@ -272,9 +421,18 @@
       "bytes": 29052,
       "sha256": "5e922d86b3d10a695dca83a97619dc86173c3296d3f2a21b44ef02f9ab712551",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-17-5e922d86b3d1-deQvFE6o5ObUELaKk2n4UOSJSItPIU.webp"
     },
     {
       "id": "producto-18",
@@ -288,9 +446,18 @@
       "bytes": 39242,
       "sha256": "3e590fc30206360cacfa07af189d059a3212bbf438dc061426e26843daa829c3",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-18-3e590fc30206-7ghAiUpX9wfv7yRIHfe0hgRstg5Te8.webp"
     },
     {
       "id": "producto-19",
@@ -304,9 +471,18 @@
       "bytes": 33988,
       "sha256": "067b5f79e77f04f7e8872926a327a7a45b58ef6463f439db5e963b71871a32f2",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-19-067b5f79e77f-wLXxR9h8NWmDvrg7nFT3HZRBR5wwes.webp"
     },
     {
       "id": "producto-20",
@@ -320,9 +496,18 @@
       "bytes": 20962,
       "sha256": "38621679f2cc9cef848baf1f4a22e7adfc7e45a450b4e1415954a31cb4b1cb4e",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-20-38621679f2cc-srfOiJVDRrrug3PGRG99ysK62v7OSp.webp"
     },
     {
       "id": "producto-21",
@@ -336,9 +521,18 @@
       "bytes": 48866,
       "sha256": "6c5c1e462912510e8d4c0c2bd08f53c6cbc8ae57b8895bc8f06dec1cf2416be8",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Arte rotulado: no existe foto individual"
+      "notes": "Arte rotulado: no existe foto individual",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/producto-21-6c5c1e462912-Mmlz7Hv04TxUjMcOMDtMWu9K6NyO1S.webp"
     },
     {
       "id": "logo-oficial",
@@ -352,9 +546,18 @@
       "bytes": 9066,
       "sha256": "6b0bfa8fcefa231632d8f2615741149f445f7ae0d3319371f428dca493be4a89",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/logo-oficial-6b0bfa8fcefa-QRFI71nCnuAHRzUr5sGWGx8z8PbGsn.webp"
     },
     {
       "id": "hero-waffles",
@@ -368,9 +571,18 @@
       "bytes": 87158,
       "sha256": "589739159942268c44f327e0f69437e767c2c62ac2b35696b4691a44caa6f156",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/hero-waffles-589739159942-bIKfzfmUeSklIunE5199j8Lhnc81WK.webp"
     },
     {
       "id": "historia-copa",
@@ -384,9 +596,19 @@
       "bytes": 42120,
       "sha256": "39a3ed2041b210517cc6f2d76b8791766a7770fa1993426d34d3d0bb246b3b8e",
       "format": "webp",
-      "publicationAuthorization": "pending",
+      "publicationAuthorization": {
+        "authorized": true,
+        "source": "Task007 official organizer confirmation relayed by director",
+        "destinations": [
+          "Vercel",
+          "YouTube"
+        ],
+        "purpose": "VibeThon 2026 contest"
+      },
       "localUse": "Tarea 005, recursos oficiales del Drive; uso local, no publicación",
-      "notes": "Derivado de recurso oficial, original intacto"
+      "notes": "Derivado de recurso oficial, original intacto",
+      "publishedUrl": "https://ytgsulewd2yq5s2m.public.blob.vercel-storage.com/rosinelda/historia-copa-39a3ed2041b2-R8Ec9KZTSfNpawFND3xOewC99GpfUi.webp"
     }
-  ]
+  ],
+  "publicationStatus": "24 optimized derivatives published and verified by HTTP/SHA256"
 }
