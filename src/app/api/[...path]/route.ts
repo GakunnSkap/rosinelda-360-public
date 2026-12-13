@@ -1,3 +1,4 @@
+import {clientQuote,clientCheckout} from '@/lib/services/quote-dto';
 import {wasteOverview,approveWastePromotion,saveWasteSettings,setWastePromotionState,discardWaste,flavorInsights} from '@/lib/services/zero-waste';
 import { NextRequest,NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
@@ -45,10 +46,10 @@ async function handle(request:NextRequest,context:Context) {
   if(path==='session' && method==='GET')return NextResponse.json(actor);
   if(actor.mustChangePassword&&!['auth/password','session'].includes(path))throw new AppError(403,'Debe cambiar su contraseña antes de operar');
   if(path==='flavor-insights'&&method==='GET')return NextResponse.json(await flavorInsights(db));
-  if(path==='quotes' && method==='POST')return NextResponse.json(await quoteSale(db,actor,await body()));
+  if(path==='quotes' && method==='POST')return NextResponse.json(clientQuote(await quoteSale(db,actor,await body())));
   if(path==='auth/password' && method==='PUT')return NextResponse.json(await resetPassword(db,actor,actor.id,await body(),true));
   if(actor.mustChangePassword&&path!=='session')throw new AppError(403,'Debe cambiar su contraseña antes de operar');
-  if(path==='checkout' && method==='POST')return NextResponse.json(await checkout(db,actor,await body()));
+  if(path==='checkout' && method==='POST')return NextResponse.json(clientCheckout(await checkout(db,actor,await body())));
   if(path==='stock' && method==='GET')return NextResponse.json(await stock(db));
   if(path==='tax' && method==='GET')return NextResponse.json((await query(db.client,"SELECT value FROM settings WHERE key='tax_bps'")).rows[0]);
   if(parts[0]==='invoices' && parts.length===2 && method==='GET') {

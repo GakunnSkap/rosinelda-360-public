@@ -16,3 +16,5 @@ export function simulateEconomics(normalPriceCents:number,costCents:number|null,
  const marginBps=costCents===null||!priceCents?null:Math.floor((priceCents-costCents)*10000/priceCents);
  return {priceCents,floorPriceCents,marginBps,allowed:valid&&costCents!==null&&floorPriceCents!==null&&priceCents>=floorPriceCents,revenueCents:priceCents*portions,grossProfitCents:costCents===null?null:(priceCents-costCents)*portions,discountCents:normalPriceCents-priceCents};
 }
+
+export function promotionEnd(day:string,expiresOn:string){const horizon=addDays(day,30);return expiresOn<horizon?expiresOn:horizon;}
