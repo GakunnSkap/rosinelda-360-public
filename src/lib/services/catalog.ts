@@ -1,3 +1,4 @@
+import {pricingContext,chooseDeal} from './deals';
 import { eq } from 'drizzle-orm';
 import { products,categories,productVariants } from '../db/schema';
 import { query,write,type Database } from '../db';
@@ -5,9 +6,9 @@ import { productSchema,intakeSchema,adjustmentSchema,recipeSchema,taxSchema,prom
 import { AppError,assertActor,audit,localDay,now,uid,type Actor } from './common';
 export async function catalog(db:Database,includeInactive=false) {
  const entries=await db.orm.select({id:productVariants.id,productId:products.id,name:products.name,categoryId:categories.id,category:categories.name,variant:productVariants.name,priceCents:productVariants.priceCents,imageUrl:products.imageUrl,active:products.active,variantActive:productVariants.active}).from(productVariants).innerJoin(products,eq(products.id,productVariants.productId)).innerJoin(categories,eq(categories.id,products.categoryId));
- const allRecipes=(await query(db.client,'SELECT variant_id,ingredient_id,units FROM recipes')).rows;
+ const allRecipes=(await query(db.client,'SELECT variant_id,ingredient_id,units FROM recipes')).rows;const ctx=await pricingContext(db.client);
  const stocks=(await query(db.client,'SELECT ingredient_id,SUM(remaining_units) units FROM inventory_batches WHERE expires_on>=? GROUP BY ingredient_id',[localDay()])).rows;
- return entries.filter(p=>includeInactive || (p.active&&p.variantActive)).map(p=>{const rs=allRecipes.filter(r=>r.variant_id===p.id);return {...p,recipeReady:rs.length>0,available:rs.length>0&&rs.every(r=>Number(stocks.find(s=>s.ingredient_id===r.ingredient_id)?.units||0)>=Number(r.units))};});
+ return entries.filter(p=>includeInactive || (p.active&&p.variantActive)).map(p=>{const rs=allRecipes.filter(r=>r.variant_id===p.id);const deal=chooseDeal(ctx,p.id,p.priceCents,rs.map(r=>({ingredientId:String(r.ingredient_id),units:Number(r.units)})),1);return {...p,originalPriceCents:p.priceCents,effectivePriceCents:deal?.economics.priceCents??p.priceCents,priceCents:includeInactive?p.priceCents:(deal?.economics.priceCents??p.priceCents),promotionId:deal?.deal.id??null,promotionTitle:deal?.deal.title??null,promotionRemaining:deal?.deal.unit_limit===null?null:deal?deal.deal.unit_limit!-deal.deal.used_units:null,recipeReady:rs.length>0,available:rs.length>0&&rs.every(r=>Number(stocks.find(s=>s.ingredient_id===r.ingredient_id)?.units||0)>=Number(r.units))};});
 }
 export async function saveProduct(db:Database,actor:Actor,raw:unknown,id?:string) {
  const input=productSchema.parse(raw);
@@ -68,3 +69,5 @@ export async function dashboard(db:Database){
  const series=Array.from({length:7},(_,i)=>{const date=new Date(start);date.setUTCDate(date.getUTCDate()+i);const key=date.toISOString().slice(0,10),r=daily.find(r=>r.day===key);return {day:key,count:Number(r?.count||0),totalCents:Number(r?.total_cents||0)};});
  return {day,totals,top,methods,series,lowStock:(await stock(db)).filter(i=>Number(i.available_units)<Number(i.minimum_units))};
 }
+
+export async function publicPromotions(db:Database,entries?:Awaited<ReturnType<typeof catalog>>){const products=entries??await catalog(db);const ids=new Set(products.filter(p=>p.promotionId).map(p=>p.promotionId));return (await query(db.client,'SELECT p.id,p.title,p.description,c.id commercial_id FROM promotions p LEFT JOIN commercial_promotions c ON c.id=p.id WHERE p.active=1 ORDER BY p.id')).rows.filter(p=>!p.commercial_id||ids.has(String(p.id))).map(p=>({id:p.id,title:p.title,description:p.description}));}

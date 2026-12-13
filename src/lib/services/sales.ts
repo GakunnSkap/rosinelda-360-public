@@ -1,3 +1,4 @@
+import {addDays} from './waste-math';
 import { publicDemo } from '../auth/demo';
 import { query,write,type Database } from '../db';
 import { checkoutSchema,voidSchema } from '../validation';
@@ -48,6 +49,11 @@ export async function checkout(db:Database,actor:Actor,raw:unknown):Promise<Chec
   const attemptId=uid(),status=reason?'rejected':'approved',change=payment.method==='cash' && !reason?payment.tenderedCents-total:0;
   await query(tx,'INSERT INTO payment_attempts(id,sale_id,idempotency_key,request_hash,method,status,amount_cents,tendered_cents,change_cents,reference,reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',[attemptId,saleId,input.idempotencyKey,requestHash,payment.method,status,total,payment.method==='cash'?payment.tenderedCents:null,change,payment.method==='transfer'?payment.reference:null,reason,now()]);
   if(reason) {await audit(tx,actor,'payment.rejected',saleId,{attemptId,reason});return finish({saleId,attemptId,status,invoiceId:null,invoiceNumber:null,totalCents:total,changeCents:0,reason});}
+  // Reserve promotional quotas only after payment/stock validation, inside the same write transaction.
+  for(const item of saleItems){const line=current.lines.find(l=>l.variantId===item.variant_id);if(!line?.promotionId)continue;
+   const used=await query(tx,`UPDATE commercial_promotions SET used_units=used_units+? WHERE id=? AND status='approved' AND starts_on<=? AND ends_on>=? AND (unit_limit IS NULL OR used_units+?<=unit_limit)`,[item.quantity,line.promotionId,localDay(),localDay(),item.quantity]);if(used.rowsAffected!==1)throw new AppError(409,'Cupo promocional modificado; solicite nueva cotización');
+   await query(tx,'INSERT INTO promotion_redemptions(sale_item_id,promotion_id,quantity,normal_price_cents,effective_price_cents,estimated_cost_cents,created_at) VALUES(?,?,?,?,?,?,?)',[item.id,line.promotionId,item.quantity,line.normalUnitPriceCents!,line.unitPriceCents,line.promotionCostCents!,now()]);
+  }
   for(const item of saleItems)for(const r of JSON.parse(String(item.recipe_snapshot)) as Recipe[]) {
    let remaining=r.units*Number(item.quantity);
    const batches=await query(tx,'SELECT * FROM inventory_batches WHERE ingredient_id=? AND expires_on>=? AND remaining_units>0 ORDER BY expires_on,id',[r.ingredientId,localDay()]);
@@ -55,7 +61,8 @@ export async function checkout(db:Database,actor:Actor,raw:unknown):Promise<Chec
     const used=Math.min(remaining,Number(b.remaining_units));if(!used)continue;
     const changed=await query(tx,'UPDATE inventory_batches SET remaining_units=remaining_units-? WHERE id=? AND remaining_units>=?',[used,b.id,used]);
     if(changed.rowsAffected!==1)throw new AppError(409,'Stock modificado; reintente');
-    await query(tx,'INSERT INTO inventory_movements(id,batch_id,sale_item_id,kind,delta_units,unit_cost_cents,ingredient_name,unit,reason,actor_id,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)',[uid(),b.id,item.id,'sale',-used,b.unit_cost_cents,r.name,r.unit,'Venta interna',actor.id,now()]);
+    const movementId=uid();await query(tx,'INSERT INTO inventory_movements(id,batch_id,sale_item_id,kind,delta_units,unit_cost_cents,ingredient_name,unit,reason,actor_id,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)',[movementId,b.id,item.id,'sale',-used,b.unit_cost_cents,r.name,r.unit,'Venta interna',actor.id,now()]);
+    const promoted=current.lines.find(l=>l.variantId===item.variant_id);if(promoted?.promotionId)await query(tx,'INSERT INTO zero_waste_allocations(movement_id,promotion_id,at_risk,expiry_snapshot) VALUES(?,?,?,?)',[movementId,promoted.promotionId,String(b.expires_on)<=addDays(localDay(),promoted.riskWindowDays??7)?1:0,b.expires_on]);
     remaining-=used;if(!remaining)break;
    }
    if(remaining)throw new AppError(409,'Stock insuficiente');
@@ -86,6 +93,8 @@ export async function voidInvoice(db:Database,actor:Actor,invoiceId:string,raw:u
    await query(tx,'UPDATE inventory_batches SET remaining_units=remaining_units+? WHERE id=?',[units,m.batch_id]);
    await query(tx,'INSERT INTO inventory_movements(id,batch_id,sale_item_id,source_movement_id,kind,delta_units,unit_cost_cents,ingredient_name,unit,reason,actor_id,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',[uid(),m.batch_id,m.sale_item_id,m.id,'restore',units,m.unit_cost_cents,m.ingredient_name,m.unit,input.reason,actor.id,now()]);
   }
+  const redemptions=(await query(tx,'SELECT r.promotion_id,r.quantity FROM promotion_redemptions r JOIN sale_items si ON si.id=r.sale_item_id WHERE si.sale_id=?',[inv.sale_id])).rows;
+  for(const r of redemptions){const restored=await query(tx,'UPDATE commercial_promotions SET used_units=used_units-? WHERE id=? AND used_units>=?',[r.quantity,r.promotion_id,r.quantity]);if(restored.rowsAffected!==1)throw new AppError(409,'Inconsistencia de cupo; no se anuló la operación');}
   await query(tx,"UPDATE invoices SET status='void',void_key=?,void_reason=?,voided_at=?,voided_by=? WHERE id=? AND status='issued'",[input.idempotencyKey,input.reason,now(),actor.id,invoiceId]);
   await query(tx,"UPDATE sales SET status='void' WHERE id=?",[inv.sale_id]);
   await audit(tx,actor,'invoice.void',invoiceId,{reason:input.reason});return {invoiceId,status:'void' as const};

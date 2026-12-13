@@ -1,3 +1,4 @@
+import {wasteOverview,approveWastePromotion,saveWasteSettings,setWastePromotionState,discardWaste,flavorInsights} from '@/lib/services/zero-waste';
 import { NextRequest,NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { z,ZodError } from 'zod';
@@ -9,7 +10,7 @@ import { COOKIE } from '@/lib/auth/session';
 import { AppError,assertActor,audit,uid } from '@/lib/services/common';
 import { quoteSale } from '@/lib/services/pricing';
 import { checkout,voidInvoice } from '@/lib/services/sales';
-import { catalog,saveProduct,deactivateProduct,intake,adjustStock,saveRecipe,setTax,stock,dashboard,savePromotion } from '@/lib/services/catalog';
+import { catalog,saveProduct,deactivateProduct,intake,adjustStock,saveRecipe,setTax,stock,dashboard,savePromotion,publicPromotions } from '@/lib/services/catalog';
 import { loginSchema } from '@/lib/validation';
 import { publicDemo,protectDemoIdentity,limitRequest,networkSubject } from '@/lib/auth/demo';
 export const runtime='nodejs';export const dynamic='force-dynamic';
@@ -36,13 +37,14 @@ async function handle(request:NextRequest,context:Context) {
   const actor=await authenticate(db,jar.get(COOKIE)?.value);
   if(path==='auth/logout' && method==='POST') {if(jar.get(COOKIE)?.value)await logout(db,jar.get(COOKIE)!.value);jar.delete(COOKIE);return NextResponse.json({ok:true});}
   if(path==='catalog' && method==='GET')return NextResponse.json(await catalog(db));
-  if(path==='promotions' && method==='GET')return NextResponse.json((await query(db.client,'SELECT id,title,description FROM promotions WHERE active=1')).rows);
+  if(path==='promotions' && method==='GET')return NextResponse.json(await publicPromotions(db));
   if(!actor)throw new AppError(401,'Inicie sesión');
   await assertActor(db.client,actor,false,true);
   if(publicDemo()&&mutating)await limitRequest(db,jar.get(COOKIE)!.value,path==='quotes'?'quotes':'mutation',path==='quotes'?60:30);
   if(publicDemo()&&mutating&&(path==='users'||parts[0]==='users'||path==='auth/password'))protectDemoIdentity();
   if(path==='session' && method==='GET')return NextResponse.json(actor);
   if(actor.mustChangePassword&&!['auth/password','session'].includes(path))throw new AppError(403,'Debe cambiar su contraseña antes de operar');
+  if(path==='flavor-insights'&&method==='GET')return NextResponse.json(await flavorInsights(db));
   if(path==='quotes' && method==='POST')return NextResponse.json(await quoteSale(db,actor,await body()));
   if(path==='auth/password' && method==='PUT')return NextResponse.json(await resetPassword(db,actor,actor.id,await body(),true));
   if(actor.mustChangePassword&&path!=='session')throw new AppError(403,'Debe cambiar su contraseña antes de operar');
@@ -59,6 +61,11 @@ async function handle(request:NextRequest,context:Context) {
   // Everything below this boundary requires an administrator, including reads.
   await assertActor(db.client,actor,true);
   if(parts[0]==='invoices' && parts[2]==='void' && parts.length===3 && method==='POST')return NextResponse.json(await voidInvoice(db,actor,parts[1],await body()));
+  if(path==='zero-waste'&&method==='GET')return NextResponse.json(await wasteOverview(db,actor));
+  if(path==='zero-waste/approve'&&method==='POST')return NextResponse.json(await approveWastePromotion(db,actor,await body()));
+  if(path==='zero-waste/settings'&&method==='PUT')return NextResponse.json(await saveWasteSettings(db,actor,await body()));
+  if(path==='zero-waste/discard'&&method==='POST')return NextResponse.json(await discardWaste(db,actor,await body()));
+  if(parts[0]==='zero-waste'&&parts[1]==='promotions'&&parts.length===3&&method==='PUT')return NextResponse.json(await setWastePromotionState(db,actor,parts[2],await body()));
   if(path==='settings/institution' && method==='GET')return NextResponse.json(await institution(db));
   if(path==='settings/institution' && method==='PUT')return NextResponse.json(await setInstitution(db,actor,await body()));
   if(path==='variants' && method==='POST')return NextResponse.json(await saveVariant(db,actor,await body()),{status:201});
