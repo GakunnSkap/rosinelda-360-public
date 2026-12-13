@@ -1,3 +1,9 @@
+# Estado vigente — Tarea007, 2026-12-13
+Recursos del Drive autorizados para Vercel/YouTube del concurso; 24 WebP verificados, logo raster oficial, SVG no suministrado. Menú lateral animado aceptado y funcional; siete colores aprobados y Open Sans OFL preservados. Sin tipografías propietarias. Ver MEDIA_MANIFEST.json y capturas007.
+
+---
+Registro histórico:
+
 # Guía visual vigente — Tarea 005
 Procedencia: nueva guía de organizadores comunicada y aprobada por supervisor en Tarea 005 (2026-12-12). Sustituye la paleta preliminar anterior.
 

@@ -102,3 +102,19 @@ Migración 0003_public_demo_limits: request_limits con id hash, window_start, hi
 
 ## Turso real — verificado 2026-12-13
 BD rosinelda-360-demo-006 y rosinelda-360-test-006, Starter gratuito/sobrecostes desactivados, aws-us-east-1, 64 MB máximo cada una. Migraciones 0000–0003 aplicadas e inicialización vacía controlada. Nueve casos remotos PASS en test; nueve comprobaciones desde URL production PASS. Lectura independiente encuentra factura1 void, un pago aprobado y otro rechazado, seis lotes restaurados a50000 unidades cada uno. Tokens DB90 días en variables sensitive, no se exportan sus valores; fechas en evidencia. Ninguna BD local se usa en Vercel y LOCAL_PRODUCTION_PREVIEW está ausente. Registros de validación permanecen, sin reset público.
+
+## Tarea007 — cierre2026-12-13
+Migración0004_soft_zodiak crea commercial_promotions, promotion_redemptions, zero_waste_allocations y zero_waste_discards:26 tablas verificadas en Turso. Cupos reservados/liberados en transacciones existentes; snapshots de precio/costo, asignaciones por movimiento/lote y riesgo al vender. Descartes explícitos/idempotentes. Read transaction coherente para análisis/métricas. DDL probado en test antes de producción; sin reinicializar datos. Venta10 void, dos consumos/dos restauraciones, redención histórica retenida, cupo usado0, expirado600g y riesgo1200g al verificar. Ver runtime-proof y método007.
+
+### Relaciones de la extensión007
+```mermaid
+erDiagram
+ PROMOTIONS ||--o| COMMERCIAL_PROMOTIONS : reglas
+ PRODUCT_VARIANTS ||--o{ COMMERCIAL_PROMOTIONS : variante
+ INVENTORY_BATCHES ||--o{ COMMERCIAL_PROMOTIONS : lote_objetivo
+ COMMERCIAL_PROMOTIONS ||--o{ PROMOTION_REDEMPTIONS : uso
+ SALE_ITEMS ||--o| PROMOTION_REDEMPTIONS : snapshot
+ INVENTORY_MOVEMENTS ||--o| ZERO_WASTE_ALLOCATIONS : atribucion
+ COMMERCIAL_PROMOTIONS ||--o{ ZERO_WASTE_ALLOCATIONS : campana
+ INVENTORY_MOVEMENTS ||--o| ZERO_WASTE_DISCARDS : clasificacion
+```

@@ -1,3 +1,6 @@
+# Estado actual007
+Autorización de medios resuelta, Zero Waste y fotos oficiales publicados; ver BLOCKERS_007.md. A continuación se conserva el registro histórico006.
+
 # Bloqueos y pendientes 006 — 2026-12-13
 ## Resueltos
 - Turso autenticado oficialmente con token introducido por el director en su terminal; ningún valor compartido en chat.

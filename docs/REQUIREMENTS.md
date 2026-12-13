@@ -1,3 +1,9 @@
+# Estado vigente — Tarea007, 2026-12-13
+Zero Waste, promociones reales, recursos oficiales y menú lateral implementados y verificados. Ver MATRIX_007.md, TEST_RESULTS_007.md y SUPERVISOR_REPORT_007.md. Plazo oficial13-dic-2026 23:59 Ecuador. Autorización Drive resuelta en Tarea007; fidelización/QR opcionales, constructor fuera de esta fase.
+
+---
+Registro histórico:
+
 # Estado vigente — actualización Tarea 005
 Ver REQUIREMENTS_005.md para la matriz implementada y probada. Tarea 005 autoriza A–H, sustituye la paleta antigua por siete colores, aprueba Open Sans y confirma Drive Rosinelda como Pack. SVG sigue pendiente. Implementación local completada; despliegue/publicación/recursos remotos no autorizados.
 

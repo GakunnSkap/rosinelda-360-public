@@ -9,6 +9,7 @@
 - Dinero y cantidades base en enteros. Precios, impuestos y permisos se validan en servidor. Cobro aprobado y anulación deben preservar atomicidad, snapshots e idempotencia. Probar concurrencia y rollback.
 - Seed únicamente demostrativo e idempotente, contraseñas hasheadas, sesiones HttpOnly. Sin datos personales, tarjetas reales ni APIs externas de datos.
 - Priorizar terminal, scripts deterministas, metadatos, hashes y hojas de contacto; evitar lecturas extensas repetidas y agentes innecesarios.
+- Tarea007 autoriza Zero Waste, promociones comerciales seguras y publicación selectiva de derivados oficiales para el concurso. Implementados y verificados; no crear constructor/fidelización/QR sin nueva instrucción. Mantener reglas/márgenes/lectura coherente, costos privados en DTO y movimiento/cupo atómico.
 - No sobrescribir trabajo existente. Verificar cambios con comprobaciones proporcionadas al alcance; registrar límites, decisiones y avances en docs/.
 
 <!-- BEGIN:nextjs-agent-rules -->

@@ -46,3 +46,6 @@ Autorizados recursos gratuitos por el director. Repo GitHub privado creado con h
 
 ## Tarea 006 — continuación 2026-12-13
 Turso autenticado por el director con config set token. Starter gratuito/sobrecostes desactivados verificados; BD demo/test aisladas en aws-us-east-1, límite 64 MB, migraciones e inicialización vacía controlada. 9 escenarios remotos PASS; production Secrets configurados. Desplegado https://rosinelda-360.vercel.app : 9 comprobaciones desde navegador PASS, factura 1/rechazo/anulación/stock/dashboard/otra sesión; lectura directa de Turso confirma persistencia y restauración. 10 capturas WebP, TTFB87ms y LCP1,384s (una muestra desktop sin throttling/fotos). Blob vacío/flag0. Git connect sigue bloqueado por Login Connection GitHub; deploy CLI funciona. Ver informe actualizado; sin Zero Waste/rediseño o planes pagados.
+
+## Tarea007 — cierre2026-12-13
+Tarea007 completada: 24 recursos oficiales publicados, Zero Waste/promociones/FEFO/medición/inteligencia funcionando en producción. 55 servicios,17 E2E,21 remotas y10 grupos productivos aprobados;14 capturas. Última venta10 anulada, cupo/stock/indicadores restaurados; cinco variables Secret, sin preview local. Git automático y SVG pendientes no bloqueantes; CLI operativo. No constructor/fidelización/QR.

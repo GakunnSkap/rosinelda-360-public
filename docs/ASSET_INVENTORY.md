@@ -1,3 +1,9 @@
+# Estado vigente — Tarea007, 2026-12-13
+Publicación oficial autorizada por comunicación del director en Tarea007. Se reutilizó inventario/manifiesto005; 24 derivados publicados/verificados, sin nueva auditoría indiscriminada ni modificación de originales. Los registros previos de autorización pendiente son históricos.
+
+---
+Registro histórico:
+
 # Inventario de recursos
 Fecha: 2026-12-11. Raíz original: `/home/gakunn/Downloads/Rosinelda ` (espacio final). Solo lectura.
 

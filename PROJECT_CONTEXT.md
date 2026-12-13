@@ -1,3 +1,9 @@
+# Estado actual — Tarea007
+Demo https://rosinelda-360.vercel.app con Zero Waste administrativo, promociones automáticas seguras, recursos oficiales publicados y26 tablas Turso. 55 servicios/17 E2E/21 remotas/10 grupos de producción aprobados,14 capturas. Autorización oficial en Tarea007, SVG aún no suministrado; VibePack menú lateral verificado. Repo privado, deploy CLI; login connection Git pendiente. Sin constructor/fidelización/QR. Ver informe007 y matriz, que sustituyen los estados anteriores.
+
+---
+Histórico:
+
 # Rosinelda 360
 Fecha de auditoría: 2026-12-11 (America/Guayaquil).
 

@@ -1,0 +1,13 @@
+# Demostración reproducible 007
+URL: https://rosinelda-360.vercel.app . Acceso de prueba deliberadamente público: admin.demo o cajero.demo; contraseña RosineldaDemo2026! . No son credenciales privadas de infraestructura. Datos/pagos/comprobantes simulados, no ingresar datos reales.
+
+1. Ingresar como administrador y abrir Zero Waste en el menú lateral. Identificar lote próximo y caducado; este último no se utiliza.
+2. Elegir «Copa de temporada · Demo Zero Waste». Ver receta120g fruta+100g helado, costo2,20, precio6,00 y diez porciones potenciales del lote; los otros ingredientes limitan la capacidad total mostrada. Simular20%: precio4,80 sin IVA, margen54,16%. Un descuento demasiado alto deshabilita aprobación.
+3. La campaña de validación ya está aprobada, cupo5 y uso neto0 al cierre. Puede usarse directamente. Para mostrar una nueva aprobación, pausar primero la anterior en la tabla, actualizar análisis y confirmar una nueva campaña; así no se confunden dos campañas de igual precio. El servidor revalida el análisis al aprobar.
+4. En menú público buscar «Copa de temporada» y comprobar imagen oficial, precio normal tachado y promocional. En POS agregar una unidad; cotizar y confirmar total5,52 con IVA, pago simulado. Factura e inventario persistirán.
+5. Volver a Zero Waste: ver una porción registrada, 120g fruta en riesgo consumidos, ingreso4,80 y beneficio bruto2,60. Los100g helado estable también aparecen como consumo, sin clasificarlos como riesgo. Potencial y consumo real permanecen separados.
+6. Como administrador anular motivadamente la factura. Comprobar restauración exacta de lotes/cupo e indicadores netos. Historial y documentos quedan; no se reinicia la base. Las capturas11–12 muestran ambos estados.
+
+Preparación local, después de migrar/seed local: `pnpm exec tsx scripts/prepare-zero-waste-demo.ts`. En remoto solo un operador con variables privadas puede ejecutarlo con URL dedicada, CONFIRM_ZERO_WASTE_DEMO_DATABASE coincidente y argumento `--append-controlled-demo`. Nunca pegar tokens en chat ni usar seed general de producción. Marcador/idempotencia impiden duplicar historia o reponer lotes al repetir. Se agregan únicamente IDs zw007 y ventas generadas por este procedimiento, sin reescribir datos previos.
+
+El escenario se preparó13-dic-2026 con siete ventas simuladas/14 porciones en días anteriores, lote próximo1200g que vence14-dic y caducado600g del12-dic. Las fechas envejecen de verdad; no hay reset público ni renovación automática para ocultar caducidad. Después del14 se deben registrar nuevos lotes controlados para otro ensayo, conservando historia. Constructor, fidelización y QR no forman parte de esta demostración.
