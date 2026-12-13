@@ -39,7 +39,7 @@ export async function checkout(db:Database,actor:Actor,raw:unknown):Promise<Chec
   const sale=(await query(tx,'SELECT * FROM sales WHERE id=?',[saleId])).rows[0];
   const total=Number(sale.total_cents),payment=input.payment;
   let reason:string|null=payment.method==='card' && payment.result==='rejected'?'Tarjeta rechazada (simulación)':payment.method==='cash' && payment.tenderedCents<total?'Efectivo insuficiente':null;
-  const saleItems=(await query(tx,'SELECT * FROM sale_items WHERE sale_id=? ORDER BY id',[saleId])).rows;
+  const saleItems=(await query(tx,'SELECT * FROM sale_items WHERE sale_id=? ORDER BY variant_id',[saleId])).rows;
   const required=new Map<string,number>();
   for(const item of saleItems)for(const r of JSON.parse(String(item.recipe_snapshot)) as Recipe[])required.set(r.ingredientId,(required.get(r.ingredientId)||0)+r.units*Number(item.quantity));
   if(!reason)for(const [id,units] of required) {

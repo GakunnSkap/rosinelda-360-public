@@ -1,4 +1,5 @@
 import {pricingContext,chooseDeal} from './deals';
+import {portionPlan} from './waste-math';
 import {localDay} from './common';
 import { publicDemo } from '../auth/demo';
 import { createHash } from 'node:crypto';
@@ -17,15 +18,20 @@ export function totals(subtotal:number,discount:number,taxBps:number){
  if(!Number.isSafeInteger(total)||total>2147483647)throw new AppError(422,'Total fuera de rango');
  return {subtotal,discount,taxBps,tax,total};
 }
-export function cartKey(input:QuoteCart){return fingerprint({...input,items:[...input.items].sort((a,b)=>a.variantId.localeCompare(b.variantId))});}
+export function cartKey(input:QuoteCart){return fingerprint({...input,items:[...input.items].sort((a,b)=>a.variantId<b.variantId?-1:a.variantId>b.variantId?1:0)});}
 export async function priceCart(tx:SqlExecutor,input:QuoteCart):Promise<Omit<Quote,'id'|'expiresAt'>>{
  const lines:QuoteLine[]=[];const ctx=await pricingContext(tx);
- for(const item of [...input.items].sort((a,b)=>a.variantId.localeCompare(b.variantId))){
+ for(const item of [...input.items].sort((a,b)=>a.variantId<b.variantId?-1:a.variantId>b.variantId?1:0)){
   const v=(await query(tx,`SELECT v.*,p.name product_name,p.id product_id FROM product_variants v JOIN products p ON p.id=v.product_id WHERE v.id=? AND v.active=1 AND p.active=1`,[item.variantId])).rows[0];
   if(!v)throw new AppError(422,'Producto desactivado o no disponible. Actualice el catálogo');
   const recipe=(await query(tx,'SELECT r.ingredient_id ingredientId,i.name,i.unit,r.units FROM recipes r JOIN ingredients i ON i.id=r.ingredient_id WHERE r.variant_id=? ORDER BY r.ingredient_id',[item.variantId])).rows as unknown as Recipe[];
   if(!recipe.length)throw new AppError(422,'Producto sin receta; solicite revisión al administrador');
   const deal=chooseDeal(ctx,item.variantId,Number(v.price_cents),recipe,item.quantity);
+  // Reserve only in the in-memory FEFO plan: another line cannot promise the same risk lot/cost.
+  // Checkout recalculates this plan under its write transaction, then consumes in variant order.
+  const allocation=portionPlan(recipe,ctx.batches,ctx.day,item.quantity);
+  for(const a of allocation.allocations){const batch=ctx.batches.find(b=>b.id===a.batchId)!;batch.remainingUnits-=a.units;}
+
   lines.push({variantId:item.variantId,productId:String(v.product_id),productName:String(v.product_name),variantName:String(v.name),quantity:item.quantity,unitPriceCents:deal?.economics.priceCents??Number(v.price_cents),recipe,...(deal?{normalUnitPriceCents:Number(v.price_cents),promotionId:deal.deal.id,promotionTitle:deal.deal.title,promotionCostCents:deal.costCents!,riskBatchId:deal.deal.risk_batch_id,riskWindowDays:ctx.nearDays}:{})});
  }
  const rate=(await query(tx,"SELECT value FROM settings WHERE key='tax_bps'")).rows[0];if(!rate)throw new AppError(503,'IVA no configurado');

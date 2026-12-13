@@ -38,3 +38,32 @@ it('zero normal price and explicitly zero costs produce an explained non-approva
 it('cashier DTO strips internal costs from quotes and requotes while retaining server cost snapshots',async()=>{await approve();const q=await quoteSale(db,cashier,cart);expect(q.lines[0].promotionCostCents).toBe(220);expect(clientQuote(q).lines[0].promotionCostCents).toBeUndefined();const result=clientCheckout({status:'requote',previous:q,quote:q,affectedProducts:[],reasons:[]});expect(JSON.stringify(result)).not.toContain('promotionCostCents');expect(q.lines[0].promotionCostCents).toBe(220);expect(clientQuote(q).total).toBe(552);});
 
 it('excess stock campaigns default to at most 30 days and remain commercially approvable',async()=>{const d=await wasteOverview(db,admin),r=d.recommendations.find(r=>r.id==='demo-variant-1'&&r.kind==='excess')!;expect(r).toBeTruthy();const end=promotionEnd(d.day,r.riskBatch.expiresOn);expect(end).toBe(addDays(d.day,30));const raw={recommendationKey:r.key,analysisFingerprint:r.analysisFingerprint,discountBps:r.suggestedDiscountBps,units:1,startsOn:d.day,endsOn:end,idempotencyKey:randomUUID()};expect((await approveWastePromotion(db,admin,raw)).id).toBeTruthy();await expect(approveWastePromotion(db,admin,{...raw,endsOn:addDays(d.day,31),idempotencyKey:randomUUID()})).rejects.toMatchObject({status:422});});
+it('shared ingredients cannot promise the same FEFO risk lot to multiple basket lines',async()=>{
+ await query(db.client,"UPDATE inventory_batches SET remaining_units=120 WHERE id='zw007-risk'");
+ await query(db.client,"UPDATE inventory_batches SET unit_cost_cents=10 WHERE id='zw007-fresh-fruta'");
+ await query(db.client,"INSERT INTO product_variants(id,product_id,name,price_cents,active) VALUES('aaa-shared','zw007-product','Compartida audit009',600,1)");
+ await query(db.client,"INSERT INTO recipes(id,variant_id,ingredient_id,units) VALUES('009-fruit','aaa-shared','zw007-fruta',120),('009-ice','aaa-shared','zw007-helado',100)");
+ await approve(1);
+ const mixed={...cart,items:[{variantId:'zw007-variant',quantity:1},{variantId:'aaa-shared',quantity:1}]};
+ const q=await quoteSale(db,cashier,mixed);
+ expect(q.lines.find(l=>l.variantId==='zw007-variant')?.promotionId).toBeUndefined();
+ expect(q.total).toBe(1380);
+ const sale=await checkout(db,cashier,{...mixed,quoteId:q.id,idempotencyKey:randomUUID(),payment:{method:'card',result:'approved'}});
+ expect(sale.status).toBe('approved');
+ expect((await query(db.client,'SELECT used_units FROM commercial_promotions')).rows[0].used_units).toBe(0);
+});
+it('promotional line consumes the same FEFO plan that was priced before a shared later variant',async()=>{
+ await query(db.client,"UPDATE inventory_batches SET remaining_units=120 WHERE id='zw007-risk'");
+ await query(db.client,"INSERT INTO product_variants(id,product_id,name,price_cents,active) VALUES('zzz-shared','zw007-product','Compartida posterior audit009',600,1)");
+ await query(db.client,"INSERT INTO recipes(id,variant_id,ingredient_id,units) VALUES('009-late-fruit','zzz-shared','zw007-fruta',120),('009-late-ice','zzz-shared','zw007-helado',100)");
+ await approve(1);
+ const mixed={...cart,items:[{variantId:'zzz-shared',quantity:1},{variantId:'zw007-variant',quantity:1}]};
+ const q=await quoteSale(db,cashier,mixed);expect(q.lines.find(l=>l.variantId==='zw007-variant')?.promotionId).toBeTruthy();
+ const result=await checkout(db,cashier,{...mixed,quoteId:q.id,idempotencyKey:randomUUID(),payment:{method:'card',result:'approved'}});
+ if(result.status!=='approved')throw Error('Sale not approved');
+ const risk=await query(db.client,"SELECT si.variant_id FROM inventory_movements m JOIN sale_items si ON si.id=m.sale_item_id WHERE si.sale_id=? AND m.batch_id='zw007-risk' AND m.kind='sale'",[result.saleId]);
+ expect(risk.rows.map(r=>r.variant_id)).toEqual(['zw007-variant']);
+ expect((await wasteOverview(db,admin)).metrics.consumed.find(r=>r.unit==='g'&&r.at_risk_units)?.at_risk_units).toBe(120);
+});
+
+it('FEFO tie ordering matches SQLite binary identifiers rather than locale collation',()=>{const p=portionPlan([{ingredientId:'x',units:1}],[{id:'a-later',ingredientId:'x',expiresOn:'2099-01-01',remainingUnits:1,unitCostCents:9},{id:'Z-first',ingredientId:'x',expiresOn:'2099-01-01',remainingUnits:1,unitCostCents:1}],localDay());expect(p.allocations[0].batchId).toBe('Z-first');expect(p.costCents).toBe(1);});

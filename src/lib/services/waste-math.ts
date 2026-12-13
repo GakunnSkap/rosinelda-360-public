@@ -2,7 +2,7 @@ export type CostBatch={id:string;ingredientId:string;expiresOn:string;remainingU
 export type CostRecipe={ingredientId:string;units:number;name?:string;unit?:string};
 export function addDays(day:string,days:number){const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);}
 export function portionPlan(recipe:CostRecipe[],batches:CostBatch[],day:string,quantity=1){
- const usable=batches.filter(b=>b.expiresOn>=day&&b.remainingUnits>0).sort((a,b)=>a.expiresOn.localeCompare(b.expiresOn)||a.id.localeCompare(b.id));
+ const usable=batches.filter(b=>b.expiresOn>=day&&b.remainingUnits>0).sort((a,b)=>a.expiresOn.localeCompare(b.expiresOn)||(a.id<b.id?-1:a.id>b.id?1:0));
  const maxPortions=recipe.length?Math.min(...recipe.map(r=>Math.floor(usable.filter(b=>b.ingredientId===r.ingredientId).reduce((s,b)=>s+b.remainingUnits,0)/r.units))):0;
  const allocations:{batchId:string;ingredientId:string;units:number;costCents:number;expiresOn:string}[]=[];
  let cost=0,known=recipe.length>0&&quantity>0&&quantity<=maxPortions;
