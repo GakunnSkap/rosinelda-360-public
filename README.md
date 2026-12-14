@@ -1,69 +1,108 @@
 # Rosinelda 360
 
-**Demo funcional verificada:** https://rosinelda-360.vercel.app (Turso real, Vercel Hobby; evaluación sin pagos reales). Estado actual y evidencia: [informe007](docs/SUPERVISOR_REPORT_007.md).
-Demo de evaluación VibeThon 2026: sitio público, catálogo, inventario, POS, pagos simulados, comprobantes internos, promociones, usuarios y dashboard desde BD. Precios, recetas, existencias y cuentas ficticios; sin pagos reales, datos personales ni validez tributaria. Zero Waste ya integra recomendaciones por lotes/recetas, promociones automáticas con margen/cupo y medición FEFO neta. Constructor, fidelización y QR permanecen fuera de alcance.
+**De una copa de helado a una decisión comercial explicable.** Una experiencia para Rosinelda, heladería, frutería y cafetería de Ibarra desde1988: sitio público con fotografías oficiales, operación de caja y Zero Waste conectados a la misma base Turso.
 
-## Stack
-Next.js 16 App Router, React 19, TypeScript estricto, pnpm, Tailwind, Lucide, Drizzle y libSQL/Turso; Zod, Vitest, Playwright. Versiones fijadas en package.json y pnpm-lock.yaml. Node 24. Webpack explícito; se conserva el parche libSQL local documentado en [DATABASE.md](docs/DATABASE.md).
+**[Abrir la demo](https://rosinelda-360.vercel.app)** · [Recorrido del pitch](docs/DEMO_WALKTHROUGH.md) · [Auditoría crítica009](docs/SUPERVISOR_REPORT_009.md) · [ERD](docs/ERD_009.md)
 
-## Inicio local
+> Concurso VibeThon2026. Precios, recetas, cuentas, inventario, ventas y pagos son simulados. Los comprobantes son internos, sin validez tributaria. No se procesan pagos reales ni datos personales.
+
+## En imágenes
+![Sitio público de Rosinelda](docs/screenshots/publico.webp)
+![Punto de venta en tablet](docs/screenshots/pos.webp)
+![Zero Waste con datos de Turso](docs/screenshots/zero-waste.webp)
+Capturas reales de producción; fotografías y logo de Rosinelda, autoría de sus titulares. Ver [derechos y publicación](docs/ASSET_RIGHTS_009.md).
+
+## Evalúa en tres minutos
+1. Entra a la URL y pulsa **Acceso al equipo**. Las credenciales demo y botones para rellenarlas aparecen en el login.
+2. Abre **Zero Waste**, selecciona la copa de temporada y mueve el descuento. El margen, costo y porciones explican la propuesta; publicar exige aprobación explícita.
+3. Comprueba la promoción en el menú y POS. Cotiza, paga de forma simulada, consulta la factura e inventario. La guía muestra importes y cómo anular sin duplicar restauraciones.
+
+| Cuenta ficticia | Contraseña pública, exclusivamente demo | Acceso |
+|---|---|---|
+| admin.demo | RosineldaDemo2026! | Ocho módulos, Zero Waste y configuración |
+| cajero.demo | RosineldaDemo2026! | POS, facturas e inteligencia de sabores; sin costos Zero Waste ni edición administrativa |
+
+No reutilizar estas claves. EVALUATION_DEMO_MODE protege identidades: crear/editar usuarios, resetear contraseñas y subir archivos arbitrarios están deshabilitados en la demo pública. CRUD de usuarios se verifica en pruebas aisladas. Sesiones de2h HttpOnly/SameSite=Lax/Secure en HTTPS; límites persistentes por red/sesión. No existe reset público. La demo es compartida: otros evaluadores pueden modificar existencias/promociones.
+
+## Ocho módulos obligatorios
+| Módulo | Comportamiento implementado |
+|---|---|
+| Catálogo | Productos, variantes, categorías, precio, imagen, estado; sincronización pública/POS |
+| POS | Búsqueda, cantidades, descuento, IVA, cotización y reconfirmación de cambios |
+| Pagos simulados | Efectivo/vuelto, tarjeta aprobada o rechazada, transferencia; intentos persistidos |
+| Facturas | Numeración transaccional, snapshots, impresión y anulación motivada |
+| Inventario | Ingredientes, recetas, lotes/caducidad, FEFO, movimientos, stock mínimo y rechazo sin stock |
+| Dashboard | Ventas completadas, medios de pago, productos vendidos y stock bajo calculados desde BD |
+| Roles y usuarios | Administrador/cajero verificados en backend y servicios; protección del último administrador |
+| Sitio público | Historia, catálogo, promociones, contacto con fuente, recomendador y menú QR |
+
+## Zero Waste: datos, no promesas ambientales
+Detecta vencimientos, exceso y rotación con reglas deterministas de Turso, sin APIs de IA. Cruza recetas y lotes utilizables: capacidad limitada por todos los ingredientes, costo, margen sin IVA y descuento seguro. Aprobación explícita de promociones por variante con vigencia/cupo; sincronización catálogo/POS y revalidación transaccional.
+
+**Potencial** es inventario que podría aprovecharse. **Resultado** son movimientos efectivos de ventas promocionales, ingreso neto y costo reales; anulaciones revierten indicadores y cupos. No se declara CO₂ evitado ni desperdicio evitado a partir de estimaciones. Los caducados nunca se consumen. El helado del día distingue popularidad de aprovechamiento.
+
+Una cesta con ingredientes compartidos se planifica y consume en el mismo orden FEFO; otra línea no puede prometer de nuevo el mismo lote barato/en riesgo. [Método y límites](docs/ZERO_WASTE_METHOD_007.md).
+
+Opcionales implementados: recomendador sobre productos existentes (sin inventar combinaciones), QR descargable del catálogo y SEO/OG. No hay constructor libre, fidelización, turnos ni cuentas cliente.
+
+## Arquitectura y stack
+Monolito modular **Next.js16 App Router / React19 / TypeScript estricto**, pnpm, Tailwind, Lucide; **Drizzle + libSQL/Turso**, Zod, Vitest y Playwright. Vercel Hobby y Blob; recursos gratuitos. Versiones y parche local libSQL fijados en package.json/lock/patches.
+
+```mermaid
+flowchart LR
+ PUBLICO[Web pública / recomendador] --> APP[Next.js páginas y API]
+ EQUIPO[Admin / POS] --> APP
+ APP --> AUTH[Sesión / roles / validación Zod]
+ AUTH --> SERVICES[Servicios comerciales / Zero Waste]
+ SERVICES --> TX[Transacciones libSQL]
+ TX --> TURSO[(Turso)]
+ APP --> BLOB[Imágenes oficiales en Blob]
+```
+
+`src/app`: páginas y límites HTTP. `src/lib/services`: cotización, venta, FEFO, promociones y analítica. `src/lib/db`: conexiones/esquema/transacciones. `src/components`: interfaces. `scripts`: migración y verificaciones explícitas. No hay tokens en cliente ni fallback local en Vercel. [ERD legible](docs/ERD_009.md) cubre26 tablas; [invariantes y migraciones](docs/DATABASE.md).
+
+## Instalación local
+Node24 y pnpm11.25.0. Ejecuta en un checkout propio:
 ```sh
 pnpm install --frozen-lockfile
+cp .env.example .env.local
 pnpm db:migrate
 pnpm db:seed
+pnpm exec tsx scripts/prepare-zero-waste-demo.ts
 pnpm dev
 ```
-http://127.0.0.1:3000. Base local ignorada `.local/rosinelda.db`. Para las fotografías locales se requiere el inventario/recursos originales autorizados: `pnpm media:prepare` y `pnpm media:apply`. Sin ellos se muestran fallbacks. Los originales permanecen fuera del repositorio; los derivados oficiales seleccionados están publicados en Blob por autorización007. Open Sans incluida bajo OFL; no contiene fuentes propietarias.
+Abrir http://127.0.0.1:3000. El seed es local/demostrativo, no debe ejecutarse sobre producción. `.local/` y `.env*` privados se ignoran. Sin derivados locales autorizados habrá fallbacks; no se distribuyen originales. Preparación opcional de medios mediante scripts existentes, nunca por descarga indiscriminada de recursos ajenos.
 
-## Acceso demo público
-| Usuario ficticio | Contraseña pública de demo | Rol |
-|---|---|---|
-| admin.demo | RosineldaDemo2026! | Administrador |
-| cajero.demo | RosineldaDemo2026! | Cajero |
+## Variables (nombres, nunca valores privados)
+| Variable | Uso |
+|---|---|
+| TURSO_DATABASE_URL | file:.local/rosinelda.db en desarrollo; libsql:// en Vercel |
+| TURSO_AUTH_TOKEN | Token privado obligatorio remoto |
+| EVALUATION_DEMO_MODE | 1 en demo pública; protección de identidades y límites |
+| MEDIA_PUBLICATION_AUTHORIZED | 1 para publicación autorizada de recursos oficiales del concurso |
+| BLOB_READ_WRITE_TOKEN | Credencial privada de operador/almacenamiento; nunca navegador |
+| LOCAL_PRODUCTION_PREVIEW | Solo local explícito; debe estar ausente en Vercel |
 
-Son credenciales públicas de evaluación, nunca reutilizarlas en un negocio real. En `EVALUATION_DEMO_MODE=1` los accesos son inmutables por API/servicios: no se crean usuarios, alteran cuentas ni cambian o resetean contraseñas; carga arbitraria desde cuentas demo bloqueada; los recursos oficiales se publican mediante operador/manifiesto. La operación comercial simulada permanece disponible. Límite persistente por red de login y por sesión de mutaciones/cotizaciones; sesión de dos horas HttpOnly, SameSite=Lax y Secure en HTTPS. Cliente y referencia de transferencia anonimizados en servidor. No existe reset público de la BD. Compartir el entorno implica que el jurado puede observar cambios hechos por otros evaluadores; no ingresar datos reales.
+No hay migraciones/seed en build ni endpoints públicos. La preparación remota exige destino dedicado y confirmación explícita; jamás resetear una demo activa. [Procedimiento estable CLI](docs/DEPLOYMENT_006.md). GitHub–Vercel automático pendiente; el despliegue CLI está operativo.
 
-## Producción de demostración
-Vercel Hobby, repositorio privado GitHub y BD dedicada Turso Free; es una demo de concurso, sin operación comercial real. El despliegue exige `TURSO_DATABASE_URL=libsql://...`, `TURSO_AUTH_TOKEN` y `EVALUATION_DEMO_MODE=1` en variables privadas de Vercel. `LOCAL_PRODUCTION_PREVIEW` **ausente**; `MEDIA_PUBLICATION_AUTHORIZED=1` para los recursos oficiales autorizados. No se ejecutan seeds/migraciones en build ni en endpoints públicos. Ver [procedimiento remoto](docs/DEPLOYMENT_006.md) y el informe 006 para URLs/estado realmente comprobados.
-
-El seed normal permanece cerrado en producción/remoto. El comando CLI `scripts/initialize-remote-demo.ts --initialize-empty-demo` exige URL dedicada explícita y coincidente, permiso de inicialización y tablas vacías comprobadas dentro de la transacción. Solo se ejecuta una vez por BD nueva; nunca para restablecer una demo en uso. La BD de pruebas separada se valida por URL antes de permitir pruebas con cambios controlados.
-
-## ERD e invariantes
-```mermaid
-erDiagram
- USERS ||--o{ SESSIONS : autentica
- USERS ||--o{ SALES : registra
- PRODUCTS ||--o{ PRODUCT_VARIANTS : ofrece
- PRODUCT_VARIANTS ||--o{ RECIPES : requiere
- INGREDIENTS ||--o{ RECIPES : compone
- INGREDIENTS ||--o{ INVENTORY_BATCHES : almacena
- SALES ||--|{ SALE_ITEMS : contiene
- SALES ||--o{ PAYMENT_ATTEMPTS : intenta
- SALES ||--o| INVOICES : emite
- INVENTORY_BATCHES ||--o{ INVENTORY_MOVEMENTS : registra
- USERS ||--o{ SALE_QUOTES : cotiza
- USERS ||--o{ CHECKOUT_REQUESTS : deduplica
-```
-[Esquema completo, tablas y garantías](docs/DATABASE.md). Dinero/stock enteros, FEFO, cotizaciones ligadas al usuario y reconfirmadas dentro de la escritura, idempotencia, numeración serializada, snapshots y restauración por movimientos originales. Permisos comprobados en backend. Las promociones son editoriales; descuentos manuales explícitos, sin reglas inventadas.
-
-## Pruebas
+## Pruebas y evidencia
 ```sh
 pnpm lint
 pnpm typecheck
 pnpm test
-pnpm test:e2e
+pnpm build
+pnpm exec playwright test
 ```
-La evidencia local 005 se reutiliza. Las nuevas pruebas se concentran en seguridad y Turso real; el script `scripts/verify-remote.ts` rechaza cualquier URL fuera de la BD dedicada de pruebas y requiere confirmación explícita del destino. No ejecutar contra datos reales. Chromium, otras plataformas y límites detallados en los informes.
+Instalar Chromium de Playwright si el entorno no lo tiene (`pnpm exec playwright install chromium`). Las pruebas E2E crean su propia BD local, requieren build previo y no operan sobre producción.
 
-## Uso de IA
-Codex implementó y verificó código, interfaces, documentación e infraestructura bajo dirección del usuario y del supervisor. Herramientas: terminal, scripts deterministas, Vitest y Playwright; documentación oficial de Next.js, Turso, Vercel, GitHub y Google Fonts. No se generaron fotografías ni se enviaron originales a generadores. Se conserva el historial progresivo. No se declara conformidad definitiva del Vibe Pack: SVG oficial pendiente.
+Cierre009: **58 pruebas de servicios y20 E2E**, lint/typecheck/build aprobados; caso nuevo de cinco invariantes en Turso de pruebas separado. Evidencia inicial reproduce el fallo de lotes compartidos antes de corregirlo. Historial007:21 escenarios remotos;008:10 grupos comerciales de producción con factura11 anulada y restauración exacta. No se suman pruebas solapadas como cobertura porcentual. Auditoría009 navega producción y cotiza sin crear nuevas ventas.
 
-## Infraestructura vigente007
-Turso Starter gratuito con sobrecostes desactivados, BD demo/test separadas en aws-us-east-1 y Vercel Hobby. Blob publica24 derivados oficiales (810896 bytes) autorizados; SVG pendiente. El repositorio privado conserva historia y commits. Login Connection GitHub–Vercel aún requiere intervención, por lo que se mantiene deploy CLI y los pushes no despliegan automáticamente. Las variables de production son privadas; el preview local está prohibido en Vercel.
+Lighthouse008 de laboratorio: rendimiento93 móvil/90 escritorio, accesibilidad/buenas prácticas/SEO100. No es certificación WCAG ni métrica de campo. Solo Chromium probado; no se afirma compatibilidad física con impresoras ni carga masiva.
 
-## Zero Waste007
-Acceso admin: /admin/zero-waste. Reglas deterministas y configurables, costos/porciones/margen sin IVA, simulador y aprobación explícita; catálogo/POS sincronizados. Caducados excluidos, cupos validados en la venta, sin acumulación accidental, reconfirmación, FEFO y reversión exacta. Popularidad/helado del día son información, no aprobación automática. 24 recursos oficiales Drive publicados por autorización del organizador; Open Sans OFL, SVG pendiente.
+## Recursos, proceso e IA
+Logo raster y fotografías oficiales del Drive, publicación para el concurso autorizada por organizador en Vercel/YouTube. Paleta oficial de siete colores, Open Sans OFL incluida; no fuentes propietarias. Menú lateral animado aceptado como interacción Vibe Pack. **SVG oficial no suministrado**: no se inventó ni se convirtió un recurso para presentarlo como original.
 
-[Guía demo](docs/DEMO_FLOW_007.md), [método](docs/ZERO_WASTE_METHOD_007.md), [matriz](docs/MATRIX_007.md), [pruebas](docs/TEST_RESULTS_007.md). Preparación local: después de migrar/seed, `pnpm exec tsx scripts/prepare-zero-waste-demo.ts`. El script remoto exige destino confirmado y `--append-controlled-demo`; nunca ejecuta reset ni seed general de producción. Tras actualizar código, migrar y reconstruir antes de `pnpm start`.
+Codex colaboró en código, diseño, pruebas, infraestructura y documentación bajo dirección del usuario/supervisor. Las fotografías no fueron generadas por IA. El motor runtime no consulta modelos externos. Historial progresivo conservado, informe de auditoría y evidencia de fallos/correcciones disponibles. No hay vídeo del pitch grabado/verificado todavía.
 
-Regresión final:55 servicios,17 E2E,21 remotas,10 comprobaciones agrupadas en producción. Los recursos del concurso están autorizados; ningún original/fuente propietaria se versiona. Codex colaboró en código/pruebas/documentación; motor runtime sin APIs de IA. GitHub–Vercel automático sigue pendiente; se usa CLI.
+## Límites y estado de entrega
+Repo aún privado: se espera autorización para abrirlo. La autorización Vercel/YouTube no es licencia general de redistribución de medios; revisar los derivados y capturas antes de GitHub público. [Derechos](docs/ASSET_RIGHTS_009.md). No SRI, pagos reales, modo offline ni predicción de demanda. Costos por unidad base en centavos enteros limitan precisión de insumos fraccionarios; no se inventan costos externos. Lotes demo envejecen de verdad: el próximo vence14-dic-2026. El escenario es compartido y debe revisarse antes de grabar. [Riesgos y nota crítica](docs/SUPERVISOR_REPORT_009.md).

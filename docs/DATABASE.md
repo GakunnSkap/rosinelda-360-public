@@ -1,3 +1,7 @@
+# Estado vigente009 — leer antes del registro histórico
+26 tablas, Turso demo/test reales, promociones comerciales automáticas y Zero Waste implementados. Sesiones demo de2h. Los párrafos anteriores a007 que afirman promociones solo editoriales, sin Zero Waste o sin pruebas remotas son históricos. Ver [ERD actual](ERD_009.md), esquema fuente y migraciones0000–0004. Corrección009: planificación FEFO de toda la cesta en orden binario de variante, mismo orden de ejecución y desempate de lotes; no se promete un lote dos veces.
+
+---
 # Modelo vigente — actualización Tarea 005
 21 tablas. Migraciones nuevas: 0001 (sale_quotes, checkout_requests) y 0002 (users.must_change_password). Las garantías anteriores se conservan y prueban.
 

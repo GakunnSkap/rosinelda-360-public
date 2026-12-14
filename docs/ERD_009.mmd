@@ -1,0 +1,27 @@
+erDiagram
+ users ||--o{ sessions : autentica
+ users ||--o{ sales : registra
+ users ||--o{ sale_quotes : cotiza
+ users ||--o{ checkout_requests : deduplica
+ categories ||--o{ products : clasifica
+ products ||--o{ product_variants : ofrece
+ product_variants ||--o{ recipes : requiere
+ ingredients ||--o{ recipes : compone
+ ingredients ||--o{ inventory_batches : almacena
+ sales ||--|{ sale_items : contiene
+ sales ||--o{ payment_attempts : intenta
+ sales ||--o| invoices : emite
+ inventory_batches ||--o{ inventory_movements : registra
+ sale_items ||--o{ inventory_movements : consume
+ inventory_movements o|--o| inventory_movements : restaura
+ promotions ||--o{ promotion_products : vincula
+ products ||--o{ promotion_products : participa
+ promotions ||--o| commercial_promotions : reglas
+ product_variants ||--o{ commercial_promotions : aplica
+ inventory_batches ||--o{ commercial_promotions : objetivo
+ commercial_promotions ||--o{ promotion_redemptions : uso
+ sale_items ||--o| promotion_redemptions : snapshot
+ inventory_movements ||--o| zero_waste_allocations : atribucion
+ commercial_promotions ||--o{ zero_waste_allocations : campana
+ inventory_movements ||--o| zero_waste_discards : clasifica
+ users ||--o{ audit_events : audita

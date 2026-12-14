@@ -1,3 +1,10 @@
+# Entrada del jurado009 y preparación de grabación
+1. Abrir la URL sin sesión. Acceso al equipo lleva al login con credenciales demo visibles. Pulsar Usar administrador y después Iniciar sesión. No existe login automático ni bypass.
+2. En Resumen indicar que ventas son registros de BD demo. Abrir Zero Waste desde el menú principal. La navegación lateral se puede contraer y respeta reduced motion.
+3. En móvil el recomendador público es desplegable; primero se ve el catálogo, y se abre para preferencias.
+4. Ensayar las instrucciones siguientes antes de grabar. Pitch aún NO grabado/verificado. No afirmar desperdicio evitado: mostrar consumo real e ingreso neto con IVA separado.
+5. No repetir pruebas destructivas sobre producción. La auditoría009 solo navega/cotiza; la venta nueva crítica se ejecutó en Turso de pruebas. Factura11 de008 permanece anulada. Si se graba una venta demo, conservarla o anularla motivadamente, nunca resetear datos.
+
 # DEMO_WALKTHROUGH — Tarea 008
 ## Preparación antes del pitch
 Abrir https://rosinelda-360.vercel.app en una ventana pública y otra de equipo. Ir al menú y demostrar el recomendador por categoría/presupuesto; elegir un producto sin crear pedidos. En administración, Menú QR permite descargar SVG/PNG para imprimir.

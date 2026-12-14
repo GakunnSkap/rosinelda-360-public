@@ -1,3 +1,7 @@
+# Estado vigente009
+Auditoría competitiva, corrección crítica de FEFO compartido en cesta, acceso demo visible y recomendador plegable.58 servicios/20E2E, caso Turso separado y build/lint/typecheck aprobados. No pruebas destructivas en producción. README/ERD finales, derechos pendientes antes de GitHub público. Ver informe009 y candidata. Desarrollo congelado; pitch pendiente.
+
+---
 # Estado vigente — Tarea008
 Autorización del supervisor para cierre premium, recomendador acotado, QR imprimible, contacto verificable y SEO; sin cambios de arquitectura ni lógica comercial. El recomendador sustituye al constructor libre para preservar recetas/disponibilidad. Ver SUPERVISOR_REPORT_008.md, MATRIX_008.md y DEMO_WALKTHROUGH.md. Datos comerciales simulados; fuente institucional municipal enlazada. Plazo de objetivo18:50 Ecuador13-dic-2026.
 
