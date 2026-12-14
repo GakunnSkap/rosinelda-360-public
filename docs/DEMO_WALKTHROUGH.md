@@ -1,3 +1,12 @@
+# Recorrido final010 — versión congelada
+1. Portada: fotografía oficial y enlace «Rosinelda360: del inventario a la próxima venta». Abrir acceso demo.
+2. Ingresar admin.demo con la clave demo ya documentada. En dashboard, señalar «La próxima decisión», no confundir cantidad potencial con venta real.
+3. Opcional: abrir «Recorrido de2minutos», pulsar enlace Zero Waste y descartar guía. Solo navega.
+4. Zero Waste: bloque superior identifica ingrediente, motivo y vencimiento; la secuencia muestra cantidad potencial, porciones seleccionadas, beneficio bruto estimado sin IVA y resultado registrado global. Cambiar el slider actualiza proyección, no guarda promoción.
+5. Continuar con el flujo comercial documentado abajo: aprobación explícita, catálogo, POS, pago simulado y factura. Antes de grabar revisar campaña/cupo/fechas. La validación010 NO consume este escenario.
+6. Mostrar inventario y resultados netos reales; no afirmar que una estimación sea desperdicio evitado. El lote demo sigue venciendo14-dic-2026.
+
+---
 # Entrada del jurado009 y preparación de grabación
 1. Abrir la URL sin sesión. Acceso al equipo lleva al login con credenciales demo visibles. Pulsar Usar administrador y después Iniciar sesión. No existe login automático ni bypass.
 2. En Resumen indicar que ventas son registros de BD demo. Abrir Zero Waste desde el menú principal. La navegación lateral se puede contraer y respeta reduced motion.

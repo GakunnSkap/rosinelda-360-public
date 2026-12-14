@@ -1,10 +1,12 @@
 # Rosinelda 360
 
-**De una copa de helado a una decisión comercial explicable.** Una experiencia para Rosinelda, heladería, frutería y cafetería de Ibarra desde1988: sitio público con fotografías oficiales, operación de caja y Zero Waste conectados a la misma base Turso.
+**Del ingrediente en riesgo a una decisión con margen.** Una experiencia para Rosinelda, heladería, frutería y cafetería de Ibarra desde1988: sitio público con fotografías oficiales, operación de caja y Zero Waste conectados a la misma base Turso.
 
 **[Abrir la demo](https://rosinelda-360.vercel.app)** · [Recorrido del pitch](docs/DEMO_WALKTHROUGH.md) · [Auditoría crítica009](docs/SUPERVISOR_REPORT_009.md) · [ERD](docs/ERD_009.md)
 
 > Concurso VibeThon2026. Precios, recetas, cuentas, inventario, ventas y pagos son simulados. Los comprobantes son internos, sin validez tributaria. No se procesan pagos reales ni datos personales.
+
+![Flujo comercial Rosinelda 360: diagrama propio](docs/FLOW_010.svg)
 
 ## En imágenes
 ![Sitio público de Rosinelda](docs/screenshots/publico.webp)
@@ -13,6 +15,8 @@
 Capturas reales de producción; fotografías y logo de Rosinelda, autoría de sus titulares. Ver [derechos y publicación](docs/ASSET_RIGHTS_009.md).
 
 ## Evalúa en tres minutos
+El dashboard y Zero Waste muestran la oportunidad real seleccionada desde Turso. La guía **Recorrido de 2 minutos** abre enlaces reales y se puede descartar; no ejecuta operaciones automáticamente.
+
 1. Entra a la URL y pulsa **Acceso al equipo**. Las credenciales demo y botones para rellenarlas aparecen en el login.
 2. Abre **Zero Waste**, selecciona la copa de temporada y mueve el descuento. El margen, costo y porciones explican la propuesta; publicar exige aprobación explícita.
 3. Comprueba la promoción en el menú y POS. Cotiza, paga de forma simulada, consulta la factura e inventario. La guía muestra importes y cómo anular sin duplicar restauraciones.
@@ -95,7 +99,7 @@ pnpm exec playwright test
 ```
 Instalar Chromium de Playwright si el entorno no lo tiene (`pnpm exec playwright install chromium`). Las pruebas E2E crean su propia BD local, requieren build previo y no operan sobre producción.
 
-Cierre009: **58 pruebas de servicios y20 E2E**, lint/typecheck/build aprobados; caso nuevo de cinco invariantes en Turso de pruebas separado. Evidencia inicial reproduce el fallo de lotes compartidos antes de corregirlo. Historial007:21 escenarios remotos;008:10 grupos comerciales de producción con factura11 anulada y restauración exacta. No se suman pruebas solapadas como cobertura porcentual. Auditoría009 navega producción y cotiza sin crear nuevas ventas.
+Cierre010: **58 pruebas de servicios y21 E2E**, lint/typecheck/build aprobados; caso nuevo de cinco invariantes en Turso de pruebas separado. Evidencia inicial reproduce el fallo de lotes compartidos antes de corregirlo. Historial007:21 escenarios remotos;008:10 grupos comerciales de producción con factura11 anulada y restauración exacta. No se suman pruebas solapadas como cobertura porcentual. Validación010 navega producción sin crear ventas ni aprobar promociones.
 
 Lighthouse008 de laboratorio: rendimiento93 móvil/90 escritorio, accesibilidad/buenas prácticas/SEO100. No es certificación WCAG ni métrica de campo. Solo Chromium probado; no se afirma compatibilidad física con impresoras ni carga masiva.
 
