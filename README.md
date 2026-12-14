@@ -8,11 +8,8 @@
 
 ![Flujo comercial Rosinelda 360: diagrama propio](docs/FLOW_010.svg)
 
-## En imágenes
-![Sitio público de Rosinelda](docs/screenshots/publico.webp)
-![Punto de venta en tablet](docs/screenshots/pos.webp)
-![Zero Waste con datos de Turso](docs/screenshots/zero-waste.webp)
-Capturas reales de producción; fotografías y logo de Rosinelda, autoría de sus titulares. Ver [derechos y publicación](docs/ASSET_RIGHTS_009.md).
+## Evidencia visual
+[Ver la aplicación de producción y sus fotografías oficiales](https://rosinelda-360.vercel.app). Las capturas con medios oficiales se omiten de este repositorio público; los informes privados del supervisor conservan la evidencia. El diagrama FLOW_010.svg es propio y sí se incluye.
 
 ## Evalúa en tres minutos
 El dashboard y Zero Waste muestran la oportunidad real seleccionada desde Turso. La guía **Recorrido de 2 minutos** abre enlaces reales y se puede descartar; no ejecuta operaciones automáticamente.
@@ -108,5 +105,9 @@ Logo raster y fotografías oficiales del Drive, publicación para el concurso au
 
 Codex colaboró en código, diseño, pruebas, infraestructura y documentación bajo dirección del usuario/supervisor. Las fotografías no fueron generadas por IA. El motor runtime no consulta modelos externos. Historial progresivo conservado, informe de auditoría y evidencia de fallos/correcciones disponibles. No hay vídeo del pitch grabado/verificado todavía.
 
-## Límites y estado de entrega
-Repo aún privado: se espera autorización para abrirlo. La autorización Vercel/YouTube no es licencia general de redistribución de medios; revisar los derivados y capturas antes de GitHub público. [Derechos](docs/ASSET_RIGHTS_009.md). No SRI, pagos reales, modo offline ni predicción de demanda. Costos por unidad base en centavos enteros limitan precisión de insumos fraccionarios; no se inventan costos externos. Lotes demo envejecen de verdad: el próximo vence14-dic-2026. El escenario es compartido y debe revisarse antes de grabar. [Riesgos y nota crítica](docs/SUPERVISOR_REPORT_009.md).
+## Publicación saneada y límites
+Esta copia elimina de TODO su historial capturas con medios oficiales y tres derivados de marca/foto. Conserva los39 commits progresivos permitidos, con hashes reescritos por el saneamiento. El respaldo privado mantiene239e00d y el historial original. La aplicación desplegada no cambia ni se vuelve a desplegar desde esta copia.
+
+Los originales y derivados excluidos no se redistribuyen aquí. Fotos y logo permanecen en Vercel Blob. Sus referencias públicas están en docs/MEDIA_MANIFEST.json. Para reproducir los medios localmente, ejecuta `node scripts/restore-contest-media.mjs`; descarga solo derivados publicados desde Blob, prepara iconos/OG con sharp y guarda archivos ignorados. No requiere tokens y no modifica Turso. Es opcional: sin medios locales hay fallbacks; producción conserva los originales desplegados autorizados.
+
+No SRI, pagos reales, modo offline ni predicción de demanda. Costos enteros por unidad base limitan precisión fraccionaria. Demo compartida: revisar lotes/cupo antes del pitch. SVG oficial no suministrado. Uso de IA y credenciales exclusivamente demo documentados arriba. [Procedencia y saneamiento](docs/PUBLICATION_011.md).

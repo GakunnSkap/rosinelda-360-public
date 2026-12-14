@@ -33,3 +33,9 @@ public/media/
 !public/fonts/open-sans-variable.woff2
 .vercel
 .env*
+
+# Excluded official media restored locally from authorized Blob derivatives
+/docs/screenshots/
+/public/icon.png
+/public/apple-icon.png
+/public/og-rosinelda.jpg
