@@ -1,3 +1,7 @@
+# Cierre010 — congelación definitiva
+Sprint de presentación y guía del jurado, sin cambios de lógica comercial.58 servicios/21E2E y producción sin operaciones de venta. Respaldo4885dc4 preservado. Ver informe010 y candidata, no repetir auditorías ni implementar fases futuras. Pitch y autorización GitHub siguen pendientes.
+
+---
 # Estado vigente009
 Auditoría competitiva, corrección crítica de FEFO compartido en cesta, acceso demo visible y recomendador plegable.58 servicios/20E2E, caso Turso separado y build/lint/typecheck aprobados. No pruebas destructivas en producción. README/ERD finales, derechos pendientes antes de GitHub público. Ver informe009 y candidata. Desarrollo congelado; pitch pendiente.
 
